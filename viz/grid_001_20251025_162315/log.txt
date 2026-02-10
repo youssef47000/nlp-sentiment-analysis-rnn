@@ -1,0 +1,360 @@
+python3 src/main.py grid
+
+======================================================================
+GRID SEARCH - RECHERCHE HYPERPARAMÈTRES
+======================================================================
+Dossier: viz/grid_001_20251025_162315
+Vocabulaire: 5000 mots (min_freq=3)
+
+======================================================================
+TEST 1/6: Drop_0.2
+======================================================================
+    [ 90.1%] Batch  901/1000 | Loss: 1.7753 | Acc: 0.2837
+Epoch   1/20 | Train: Loss=1.7675 Acc=0.2953 | Val: Loss=1.6505 Acc=0.4865
+  -> Meilleur: 0.4865
+    [ 90.1%] Batch  901/1000 | Loss: 1.3659 | Acc: 0.5409
+Epoch   2/20 | Train: Loss=1.3461 Acc=0.5454 | Val: Loss=1.1695 Acc=0.5695
+  -> Meilleur: 0.5695
+    [ 90.1%] Batch  901/1000 | Loss: 0.8842 | Acc: 0.7193
+Epoch   3/20 | Train: Loss=0.8717 Acc=0.7258 | Val: Loss=0.8564 Acc=0.6780
+  -> Meilleur: 0.6780
+    [ 90.1%] Batch  901/1000 | Loss: 0.5975 | Acc: 0.8180
+Epoch   4/20 | Train: Loss=0.5926 Acc=0.8202 | Val: Loss=0.7524 Acc=0.8015
+  -> Meilleur: 0.8015
+    [ 90.1%] Batch  901/1000 | Loss: 0.4643 | Acc: 0.8606
+Epoch   5/20 | Train: Loss=0.4611 Acc=0.8598 | Val: Loss=0.8148 Acc=0.7770
+    [ 90.1%] Batch  901/1000 | Loss: 0.3873 | Acc: 0.8776
+Epoch   6/20 | Train: Loss=0.3892 Acc=0.8769 | Val: Loss=0.6212 Acc=0.8310
+  -> Meilleur: 0.8310
+    [ 90.1%] Batch  901/1000 | Loss: 0.3398 | Acc: 0.8921
+Epoch   7/20 | Train: Loss=0.3441 Acc=0.8897 | Val: Loss=0.6599 Acc=0.8340
+  -> Meilleur: 0.8340
+    [ 90.1%] Batch  901/1000 | Loss: 0.3085 | Acc: 0.9027
+Epoch   8/20 | Train: Loss=0.3101 Acc=0.9019 | Val: Loss=0.7527 Acc=0.8315
+    [ 90.1%] Batch  901/1000 | Loss: 0.2800 | Acc: 0.9119
+Epoch   9/20 | Train: Loss=0.2860 Acc=0.9103 | Val: Loss=0.6827 Acc=0.8470
+  -> Meilleur: 0.8470
+    [ 90.1%] Batch  901/1000 | Loss: 0.2542 | Acc: 0.9169
+Epoch  10/20 | Train: Loss=0.2579 Acc=0.9156 | Val: Loss=0.7906 Acc=0.8105
+    [ 90.1%] Batch  901/1000 | Loss: 0.2402 | Acc: 0.9223
+Epoch  11/20 | Train: Loss=0.2421 Acc=0.9204 | Val: Loss=0.7603 Acc=0.8290
+    [ 90.1%] Batch  901/1000 | Loss: 0.2230 | Acc: 0.9267
+Epoch  12/20 | Train: Loss=0.2263 Acc=0.9262 | Val: Loss=0.8025 Acc=0.8175
+    [ 90.1%] Batch  901/1000 | Loss: 0.2067 | Acc: 0.9330
+Epoch  13/20 | Train: Loss=0.2094 Acc=0.9322 | Val: Loss=0.8224 Acc=0.8305
+    [ 90.1%] Batch  901/1000 | Loss: 0.1833 | Acc: 0.9390
+Epoch  14/20 | Train: Loss=0.1891 Acc=0.9377 | Val: Loss=0.8240 Acc=0.8495
+  -> Meilleur: 0.8495
+    [ 90.1%] Batch  901/1000 | Loss: 0.1815 | Acc: 0.9406
+Epoch  15/20 | Train: Loss=0.1817 Acc=0.9403 | Val: Loss=0.8240 Acc=0.8425
+    [ 90.1%] Batch  901/1000 | Loss: 0.1772 | Acc: 0.9410
+Epoch  16/20 | Train: Loss=0.1804 Acc=0.9409 | Val: Loss=0.8051 Acc=0.8275
+    [ 90.1%] Batch  901/1000 | Loss: 0.1609 | Acc: 0.9451
+Epoch  17/20 | Train: Loss=0.1658 Acc=0.9437 | Val: Loss=0.9464 Acc=0.8225
+    [ 90.1%] Batch  901/1000 | Loss: 0.1571 | Acc: 0.9475
+Epoch  18/20 | Train: Loss=0.1572 Acc=0.9476 | Val: Loss=0.8638 Acc=0.8390
+    [ 90.1%] Batch  901/1000 | Loss: 0.1599 | Acc: 0.9481
+Epoch  19/20 | Train: Loss=0.1610 Acc=0.9479 | Val: Loss=0.8727 Acc=0.8240
+    [ 90.1%] Batch  901/1000 | Loss: 0.1406 | Acc: 0.9521
+Epoch  20/20 | Train: Loss=0.1454 Acc=0.9514 | Val: Loss=0.9524 Acc=0.8280
+
+Résultats: Val=0.8495, Test=0.8100
+
+
+======================================================================
+TEST 2/6: Drop_0.4
+======================================================================
+    [ 90.1%] Batch  901/1000 | Loss: 1.8112 | Acc: 0.2048
+Epoch   1/20 | Train: Loss=1.8096 Acc=0.2098 | Val: Loss=1.7743 Acc=0.3405
+  -> Meilleur: 0.3405
+    [ 90.1%] Batch  901/1000 | Loss: 1.7568 | Acc: 0.3245
+Epoch   2/20 | Train: Loss=1.7537 Acc=0.3273 | Val: Loss=1.7175 Acc=0.4610
+  -> Meilleur: 0.4610
+    [ 90.1%] Batch  901/1000 | Loss: 1.5743 | Acc: 0.4550
+Epoch   3/20 | Train: Loss=1.5582 Acc=0.4597 | Val: Loss=1.3692 Acc=0.5585
+  -> Meilleur: 0.5585
+    [ 90.1%] Batch  901/1000 | Loss: 1.2045 | Acc: 0.5925
+Epoch   4/20 | Train: Loss=1.1907 Acc=0.5979 | Val: Loss=0.9326 Acc=0.7515
+  -> Meilleur: 0.7515
+    [ 90.1%] Batch  901/1000 | Loss: 0.8859 | Acc: 0.7080
+Epoch   5/20 | Train: Loss=0.8747 Acc=0.7106 | Val: Loss=0.7628 Acc=0.7895
+  -> Meilleur: 0.7895
+    [ 90.1%] Batch  901/1000 | Loss: 0.6881 | Acc: 0.7723
+Epoch   6/20 | Train: Loss=0.6851 Acc=0.7748 | Val: Loss=0.7678 Acc=0.7740
+    [ 90.1%] Batch  901/1000 | Loss: 0.5734 | Acc: 0.8171
+Epoch   7/20 | Train: Loss=0.5782 Acc=0.8147 | Val: Loss=0.6619 Acc=0.7940
+  -> Meilleur: 0.7940
+    [ 90.1%] Batch  901/1000 | Loss: 0.5096 | Acc: 0.8396
+Epoch   8/20 | Train: Loss=0.5126 Acc=0.8397 | Val: Loss=0.6509 Acc=0.8055
+  -> Meilleur: 0.8055
+    [ 90.1%] Batch  901/1000 | Loss: 0.4635 | Acc: 0.8532
+Epoch   9/20 | Train: Loss=0.4637 Acc=0.8534 | Val: Loss=0.6220 Acc=0.8420
+  -> Meilleur: 0.8420
+    [ 90.1%] Batch  901/1000 | Loss: 0.4282 | Acc: 0.8629
+Epoch  10/20 | Train: Loss=0.4330 Acc=0.8618 | Val: Loss=0.7198 Acc=0.8200
+    [ 90.1%] Batch  901/1000 | Loss: 0.3944 | Acc: 0.8729
+Epoch  11/20 | Train: Loss=0.4027 Acc=0.8708 | Val: Loss=0.6157 Acc=0.8385
+    [ 90.1%] Batch  901/1000 | Loss: 0.3667 | Acc: 0.8806
+Epoch  12/20 | Train: Loss=0.3722 Acc=0.8809 | Val: Loss=0.6376 Acc=0.8430
+  -> Meilleur: 0.8430
+    [ 90.1%] Batch  901/1000 | Loss: 0.3579 | Acc: 0.8901
+Epoch  13/20 | Train: Loss=0.3622 Acc=0.8886 | Val: Loss=0.8430 Acc=0.8165
+    [ 90.1%] Batch  901/1000 | Loss: 0.3523 | Acc: 0.8864
+Epoch  14/20 | Train: Loss=0.3520 Acc=0.8864 | Val: Loss=0.7473 Acc=0.8475
+  -> Meilleur: 0.8475
+    [ 90.1%] Batch  901/1000 | Loss: 0.3177 | Acc: 0.8999
+Epoch  15/20 | Train: Loss=0.3208 Acc=0.8989 | Val: Loss=0.7608 Acc=0.8350
+    [ 90.1%] Batch  901/1000 | Loss: 0.3233 | Acc: 0.9000
+Epoch  16/20 | Train: Loss=0.3249 Acc=0.8992 | Val: Loss=0.7621 Acc=0.8170
+    [ 90.1%] Batch  901/1000 | Loss: 0.2972 | Acc: 0.9039
+Epoch  17/20 | Train: Loss=0.2997 Acc=0.9040 | Val: Loss=0.8161 Acc=0.8390
+    [ 90.1%] Batch  901/1000 | Loss: 0.2896 | Acc: 0.9095
+Epoch  18/20 | Train: Loss=0.3012 Acc=0.9071 | Val: Loss=0.8358 Acc=0.8260
+    [ 90.1%] Batch  901/1000 | Loss: 0.2872 | Acc: 0.9102
+Epoch  19/20 | Train: Loss=0.2911 Acc=0.9088 | Val: Loss=0.7929 Acc=0.8385
+    [ 90.1%] Batch  901/1000 | Loss: 0.2792 | Acc: 0.9153
+Epoch  20/20 | Train: Loss=0.2808 Acc=0.9144 | Val: Loss=0.7137 Acc=0.8425
+
+Résultats: Val=0.8475, Test=0.8320
+
+======================================================================
+TEST 3/6: Hidden_64
+======================================================================
+    [ 90.1%] Batch  901/1000 | Loss: 1.7810 | Acc: 0.2740
+Epoch   1/20 | Train: Loss=1.7773 Acc=0.2845 | Val: Loss=1.6898 Acc=0.4360
+  -> Meilleur: 0.4360
+    [ 90.1%] Batch  901/1000 | Loss: 1.5037 | Acc: 0.4714
+Epoch   2/20 | Train: Loss=1.4836 Acc=0.4801 | Val: Loss=1.2405 Acc=0.5730
+  -> Meilleur: 0.5730
+    [ 90.1%] Batch  901/1000 | Loss: 1.0429 | Acc: 0.6535
+Epoch   3/20 | Train: Loss=1.0272 Acc=0.6601 | Val: Loss=0.8786 Acc=0.7455
+  -> Meilleur: 0.7455
+    [ 90.1%] Batch  901/1000 | Loss: 0.7583 | Acc: 0.7639
+Epoch   4/20 | Train: Loss=0.7481 Acc=0.7671 | Val: Loss=0.7165 Acc=0.8145
+  -> Meilleur: 0.8145
+    [ 90.1%] Batch  901/1000 | Loss: 0.5817 | Acc: 0.8228
+Epoch   5/20 | Train: Loss=0.5840 Acc=0.8199 | Val: Loss=0.7022 Acc=0.8205
+  -> Meilleur: 0.8205
+    [ 90.1%] Batch  901/1000 | Loss: 0.4957 | Acc: 0.8476
+Epoch   6/20 | Train: Loss=0.4970 Acc=0.8463 | Val: Loss=0.6652 Acc=0.8265
+  -> Meilleur: 0.8265
+    [ 90.1%] Batch  901/1000 | Loss: 0.4422 | Acc: 0.8631
+Epoch   7/20 | Train: Loss=0.4435 Acc=0.8626 | Val: Loss=0.7602 Acc=0.8290
+  -> Meilleur: 0.8290
+    [ 90.1%] Batch  901/1000 | Loss: 0.4019 | Acc: 0.8794
+Epoch   8/20 | Train: Loss=0.4012 Acc=0.8792 | Val: Loss=0.6806 Acc=0.8410
+  -> Meilleur: 0.8410
+    [ 90.1%] Batch  901/1000 | Loss: 0.3691 | Acc: 0.8905
+Epoch   9/20 | Train: Loss=0.3712 Acc=0.8900 | Val: Loss=0.7009 Acc=0.8450
+  -> Meilleur: 0.8450
+    [ 90.1%] Batch  901/1000 | Loss: 0.3531 | Acc: 0.8966
+Epoch  10/20 | Train: Loss=0.3480 Acc=0.8964 | Val: Loss=0.7799 Acc=0.8150
+    [ 90.1%] Batch  901/1000 | Loss: 0.3161 | Acc: 0.9044
+Epoch  11/20 | Train: Loss=0.3205 Acc=0.9042 | Val: Loss=0.7664 Acc=0.8445
+    [ 90.1%] Batch  901/1000 | Loss: 0.2908 | Acc: 0.9128
+Epoch  12/20 | Train: Loss=0.2951 Acc=0.9113 | Val: Loss=0.7978 Acc=0.8290
+    [ 90.1%] Batch  901/1000 | Loss: 0.2922 | Acc: 0.9129
+Epoch  13/20 | Train: Loss=0.2931 Acc=0.9107 | Val: Loss=0.7565 Acc=0.8435
+    [ 90.1%] Batch  901/1000 | Loss: 0.2775 | Acc: 0.9123
+Epoch  14/20 | Train: Loss=0.2728 Acc=0.9129 | Val: Loss=0.8616 Acc=0.8445
+    [ 90.1%] Batch  901/1000 | Loss: 0.2682 | Acc: 0.9194
+Epoch  15/20 | Train: Loss=0.2686 Acc=0.9194 | Val: Loss=0.8402 Acc=0.8255
+    [ 90.1%] Batch  901/1000 | Loss: 0.2491 | Acc: 0.9262
+Epoch  16/20 | Train: Loss=0.2599 Acc=0.9234 | Val: Loss=0.8557 Acc=0.8455
+  -> Meilleur: 0.8455
+    [ 90.1%] Batch  901/1000 | Loss: 0.2412 | Acc: 0.9275
+Epoch  17/20 | Train: Loss=0.2427 Acc=0.9266 | Val: Loss=0.8571 Acc=0.8305
+    [ 90.1%] Batch  901/1000 | Loss: 0.2414 | Acc: 0.9262
+Epoch  18/20 | Train: Loss=0.2409 Acc=0.9261 | Val: Loss=0.9589 Acc=0.8245
+    [ 90.1%] Batch  901/1000 | Loss: 0.2382 | Acc: 0.9317
+Epoch  19/20 | Train: Loss=0.2385 Acc=0.9313 | Val: Loss=0.9631 Acc=0.8355
+    [ 90.1%] Batch  901/1000 | Loss: 0.2258 | Acc: 0.9312
+Epoch  20/20 | Train: Loss=0.2285 Acc=0.9309 | Val: Loss=0.9511 Acc=0.8370
+
+Résultats: Val=0.8455, Test=0.8250
+
+
+======================================================================
+TEST 4/6: Hidden_256
+======================================================================
+    [ 90.1%] Batch  901/1000 | Loss: 1.8369 | Acc: 0.2021
+Epoch   1/20 | Train: Loss=1.8364 Acc=0.2030 | Val: Loss=1.7883 Acc=0.2700
+  -> Meilleur: 0.2700
+    [ 90.1%] Batch  901/1000 | Loss: 1.8045 | Acc: 0.2652
+Epoch   2/20 | Train: Loss=1.8000 Acc=0.2685 | Val: Loss=1.7594 Acc=0.3485
+  -> Meilleur: 0.3485
+    [ 90.1%] Batch  901/1000 | Loss: 1.7067 | Acc: 0.3747
+Epoch   3/20 | Train: Loss=1.6982 Acc=0.3779 | Val: Loss=1.5856 Acc=0.5075
+  -> Meilleur: 0.5075
+    [ 90.1%] Batch  901/1000 | Loss: 1.4116 | Acc: 0.5411
+Epoch   4/20 | Train: Loss=1.3975 Acc=0.5454 | Val: Loss=1.2097 Acc=0.6140
+  -> Meilleur: 0.6140
+    [ 90.1%] Batch  901/1000 | Loss: 1.0681 | Acc: 0.6472
+Epoch   5/20 | Train: Loss=1.0542 Acc=0.6496 | Val: Loss=1.2623 Acc=0.6770
+  -> Meilleur: 0.6770
+    [ 90.1%] Batch  901/1000 | Loss: 0.8326 | Acc: 0.7191
+Epoch   6/20 | Train: Loss=0.8304 Acc=0.7176 | Val: Loss=0.8711 Acc=0.7055
+  -> Meilleur: 0.7055
+    [ 90.1%] Batch  901/1000 | Loss: 0.7162 | Acc: 0.7527
+Epoch   7/20 | Train: Loss=0.7143 Acc=0.7551 | Val: Loss=1.0569 Acc=0.7335
+  -> Meilleur: 0.7335
+    [ 90.1%] Batch  901/1000 | Loss: 0.6302 | Acc: 0.7906
+Epoch   8/20 | Train: Loss=0.6348 Acc=0.7911 | Val: Loss=1.3483 Acc=0.7220
+    [ 90.1%] Batch  901/1000 | Loss: 0.5602 | Acc: 0.8116
+Epoch   9/20 | Train: Loss=0.5647 Acc=0.8102 | Val: Loss=1.1953 Acc=0.7650
+  -> Meilleur: 0.7650
+    [ 90.1%] Batch  901/1000 | Loss: 0.5129 | Acc: 0.8380
+Epoch  10/20 | Train: Loss=0.5139 Acc=0.8370 | Val: Loss=0.7427 Acc=0.8365
+  -> Meilleur: 0.8365
+    [ 90.1%] Batch  901/1000 | Loss: 0.4587 | Acc: 0.8521
+Epoch  11/20 | Train: Loss=0.4681 Acc=0.8511 | Val: Loss=0.9212 Acc=0.8100
+    [ 90.1%] Batch  901/1000 | Loss: 0.4465 | Acc: 0.8606
+Epoch  12/20 | Train: Loss=0.4449 Acc=0.8617 | Val: Loss=0.6887 Acc=0.8380
+  -> Meilleur: 0.8380
+    [ 90.1%] Batch  901/1000 | Loss: 0.4152 | Acc: 0.8713
+Epoch  13/20 | Train: Loss=0.4155 Acc=0.8706 | Val: Loss=1.1176 Acc=0.7975
+    [ 90.1%] Batch  901/1000 | Loss: 0.3652 | Acc: 0.8866
+Epoch  14/20 | Train: Loss=0.3672 Acc=0.8867 | Val: Loss=1.0472 Acc=0.8150
+    [ 90.1%] Batch  901/1000 | Loss: 0.3415 | Acc: 0.8900
+Epoch  15/20 | Train: Loss=0.3474 Acc=0.8889 | Val: Loss=0.8464 Acc=0.8455
+  -> Meilleur: 0.8455
+    [ 90.1%] Batch  901/1000 | Loss: 0.3293 | Acc: 0.8970
+Epoch  16/20 | Train: Loss=0.3358 Acc=0.8958 | Val: Loss=0.7734 Acc=0.8175
+    [ 90.1%] Batch  901/1000 | Loss: 0.3238 | Acc: 0.9033
+Epoch  17/20 | Train: Loss=0.3264 Acc=0.9018 | Val: Loss=1.0932 Acc=0.8025
+    [ 90.1%] Batch  901/1000 | Loss: 0.3236 | Acc: 0.9040
+Epoch  18/20 | Train: Loss=0.3201 Acc=0.9036 | Val: Loss=0.7080 Acc=0.8430
+    [ 90.1%] Batch  901/1000 | Loss: 0.3087 | Acc: 0.9102
+Epoch  19/20 | Train: Loss=0.3106 Acc=0.9094 | Val: Loss=0.8789 Acc=0.8320
+    [ 90.1%] Batch  901/1000 | Loss: 0.2921 | Acc: 0.9115
+Epoch  20/20 | Train: Loss=0.2949 Acc=0.9116 | Val: Loss=0.8097 Acc=0.8395
+
+Résultats: Val=0.8455, Test=0.8145
+
+======================================================================
+TEST 5/6: LR_0.001
+======================================================================
+    [ 90.1%] Batch  901/1000 | Loss: 1.7953 | Acc: 0.2329
+Epoch   1/20 | Train: Loss=1.7907 Acc=0.2419 | Val: Loss=1.7188 Acc=0.4415
+  -> Meilleur: 0.4415
+    [ 90.1%] Batch  901/1000 | Loss: 1.4770 | Acc: 0.5113
+Epoch   2/20 | Train: Loss=1.4503 Acc=0.5201 | Val: Loss=1.3435 Acc=0.6095
+  -> Meilleur: 0.6095
+    [ 90.1%] Batch  901/1000 | Loss: 0.9456 | Acc: 0.6956
+Epoch   3/20 | Train: Loss=0.9465 Acc=0.6943 | Val: Loss=0.9494 Acc=0.6995
+  -> Meilleur: 0.6995
+    [ 90.1%] Batch  901/1000 | Loss: 0.7242 | Acc: 0.7649
+Epoch   4/20 | Train: Loss=0.7180 Acc=0.7663 | Val: Loss=1.0662 Acc=0.6670
+    [ 90.1%] Batch  901/1000 | Loss: 0.5831 | Acc: 0.8099
+Epoch   5/20 | Train: Loss=0.5913 Acc=0.8099 | Val: Loss=0.8496 Acc=0.7940
+  -> Meilleur: 0.7940
+    [ 90.1%] Batch  901/1000 | Loss: 0.5207 | Acc: 0.8352
+Epoch   6/20 | Train: Loss=0.5307 Acc=0.8339 | Val: Loss=0.8195 Acc=0.8005
+  -> Meilleur: 0.8005
+    [ 90.1%] Batch  901/1000 | Loss: 0.4795 | Acc: 0.8490
+Epoch   7/20 | Train: Loss=0.4814 Acc=0.8492 | Val: Loss=0.7826 Acc=0.8085
+  -> Meilleur: 0.8085
+    [ 90.1%] Batch  901/1000 | Loss: 0.4487 | Acc: 0.8608
+Epoch   8/20 | Train: Loss=0.4511 Acc=0.8601 | Val: Loss=0.7824 Acc=0.8180
+  -> Meilleur: 0.8180
+    [ 90.1%] Batch  901/1000 | Loss: 0.4289 | Acc: 0.8683
+Epoch   9/20 | Train: Loss=0.4336 Acc=0.8666 | Val: Loss=0.8113 Acc=0.8050
+    [ 90.1%] Batch  901/1000 | Loss: 0.3978 | Acc: 0.8727
+Epoch  10/20 | Train: Loss=0.3988 Acc=0.8727 | Val: Loss=0.8416 Acc=0.7995
+    [ 90.1%] Batch  901/1000 | Loss: 0.4032 | Acc: 0.8781
+Epoch  11/20 | Train: Loss=0.4028 Acc=0.8777 | Val: Loss=0.8731 Acc=0.8170
+    [ 90.1%] Batch  901/1000 | Loss: 0.3654 | Acc: 0.8842
+Epoch  12/20 | Train: Loss=0.3694 Acc=0.8826 | Val: Loss=0.8085 Acc=0.7985
+    [ 90.1%] Batch  901/1000 | Loss: 0.3592 | Acc: 0.8881
+Epoch  13/20 | Train: Loss=0.3639 Acc=0.8866 | Val: Loss=0.8692 Acc=0.7930
+    [ 90.1%] Batch  901/1000 | Loss: 0.3728 | Acc: 0.8847
+Epoch  14/20 | Train: Loss=0.3738 Acc=0.8831 | Val: Loss=0.9040 Acc=0.8085
+    [ 90.1%] Batch  901/1000 | Loss: 0.3515 | Acc: 0.8898
+Epoch  15/20 | Train: Loss=0.3511 Acc=0.8894 | Val: Loss=0.8134 Acc=0.8175
+
+Early stopping à l'époque 15
+
+Résultats: Val=0.8180, Test=0.8020
+
+
+======================================================================
+TEST 6/6: LR_0.0001
+======================================================================
+    [ 90.1%] Batch  901/1000 | Loss: 1.7955 | Acc: 0.1874
+Epoch   1/20 | Train: Loss=1.7962 Acc=0.1873 | Val: Loss=1.7881 Acc=0.2715
+  -> Meilleur: 0.2715
+    [ 90.1%] Batch  901/1000 | Loss: 1.7847 | Acc: 0.2469
+Epoch   2/20 | Train: Loss=1.7850 Acc=0.2499 | Val: Loss=1.7801 Acc=0.3565
+  -> Meilleur: 0.3565
+    [ 90.1%] Batch  901/1000 | Loss: 1.7658 | Acc: 0.3128
+Epoch   3/20 | Train: Loss=1.7628 Acc=0.3149 | Val: Loss=1.7211 Acc=0.3690
+  -> Meilleur: 0.3690
+    [ 90.1%] Batch  901/1000 | Loss: 1.7071 | Acc: 0.3667
+Epoch   4/20 | Train: Loss=1.7020 Acc=0.3683 | Val: Loss=1.6261 Acc=0.3995
+  -> Meilleur: 0.3995
+    [ 90.1%] Batch  901/1000 | Loss: 1.5998 | Acc: 0.3989
+Epoch   5/20 | Train: Loss=1.5979 Acc=0.3996 | Val: Loss=1.5296 Acc=0.4140
+  -> Meilleur: 0.4140
+    [ 90.1%] Batch  901/1000 | Loss: 1.5115 | Acc: 0.4222
+Epoch   6/20 | Train: Loss=1.5092 Acc=0.4219 | Val: Loss=1.4767 Acc=0.3655
+    [ 90.1%] Batch  901/1000 | Loss: 1.4211 | Acc: 0.4311
+Epoch   7/20 | Train: Loss=1.4211 Acc=0.4294 | Val: Loss=1.3989 Acc=0.3675
+    [ 90.1%] Batch  901/1000 | Loss: 1.3530 | Acc: 0.4505
+Epoch   8/20 | Train: Loss=1.3491 Acc=0.4532 | Val: Loss=1.3355 Acc=0.4680
+  -> Meilleur: 0.4680
+    [ 90.1%] Batch  901/1000 | Loss: 1.2743 | Acc: 0.4881
+Epoch   9/20 | Train: Loss=1.2729 Acc=0.4905 | Val: Loss=1.2439 Acc=0.5045
+  -> Meilleur: 0.5045
+    [ 90.1%] Batch  901/1000 | Loss: 1.1649 | Acc: 0.5301
+Epoch  10/20 | Train: Loss=1.1661 Acc=0.5317 | Val: Loss=1.1471 Acc=0.5620
+  -> Meilleur: 0.5620
+    [ 90.1%] Batch  901/1000 | Loss: 1.0558 | Acc: 0.5727
+Epoch  11/20 | Train: Loss=1.0529 Acc=0.5763 | Val: Loss=1.0995 Acc=0.5980
+  -> Meilleur: 0.5980
+    [ 90.1%] Batch  901/1000 | Loss: 0.9649 | Acc: 0.6163
+Epoch  12/20 | Train: Loss=0.9643 Acc=0.6180 | Val: Loss=0.9999 Acc=0.6450
+  -> Meilleur: 0.6450
+    [ 90.1%] Batch  901/1000 | Loss: 0.8893 | Acc: 0.6604
+Epoch  13/20 | Train: Loss=0.8866 Acc=0.6615 | Val: Loss=0.9527 Acc=0.6555
+  -> Meilleur: 0.6555
+    [ 90.1%] Batch  901/1000 | Loss: 0.8230 | Acc: 0.6852
+Epoch  14/20 | Train: Loss=0.8200 Acc=0.6871 | Val: Loss=0.9357 Acc=0.6590
+  -> Meilleur: 0.6590
+    [ 90.1%] Batch  901/1000 | Loss: 0.7465 | Acc: 0.7272
+Epoch  15/20 | Train: Loss=0.7511 Acc=0.7275 | Val: Loss=0.8906 Acc=0.6925
+  -> Meilleur: 0.6925
+    [ 90.1%] Batch  901/1000 | Loss: 0.6905 | Acc: 0.7720
+Epoch  16/20 | Train: Loss=0.6928 Acc=0.7728 | Val: Loss=0.8202 Acc=0.7795
+  -> Meilleur: 0.7795
+    [ 90.1%] Batch  901/1000 | Loss: 0.6215 | Acc: 0.8092
+Epoch  17/20 | Train: Loss=0.6218 Acc=0.8079 | Val: Loss=0.7792 Acc=0.8015
+  -> Meilleur: 0.8015
+    [ 90.1%] Batch  901/1000 | Loss: 0.5782 | Acc: 0.8287
+Epoch  18/20 | Train: Loss=0.5718 Acc=0.8301 | Val: Loss=0.7465 Acc=0.8200
+  -> Meilleur: 0.8200
+    [ 90.1%] Batch  901/1000 | Loss: 0.5157 | Acc: 0.8485
+Epoch  19/20 | Train: Loss=0.5174 Acc=0.8481 | Val: Loss=0.7459 Acc=0.8255
+  -> Meilleur: 0.8255
+    [ 90.1%] Batch  901/1000 | Loss: 0.4683 | Acc: 0.8633
+Epoch  20/20 | Train: Loss=0.4694 Acc=0.8629 | Val: Loss=0.6573 Acc=0.8380
+  -> Meilleur: 0.8380
+
+Résultats: Val=0.8380, Test=0.8215
+
+======================================================================
+VISUALISATIONS
+======================================================================
+Grid search visualisation: viz/grid_001_20251025_162315/comparison.png
+Grid search evolution: viz/grid_001_20251025_162315/evolution.png
+1     Drop_0.4             0.8475    0.8320 ← MEILLEUR
+2     Hidden_64            0.8455    0.8250
+3     LR_0.0001            0.8380    0.8215
+4     Hidden_256           0.8455    0.8145
+5     Drop_0.2             0.8495    0.8100
+6     LR_0.001             0.8180    0.8020
+
+✅ Meilleur: Drop_0.4
+   Val:  0.8475
+   Test: 0.8320
+
+Dossier: viz/grid_001_20251025_162315/

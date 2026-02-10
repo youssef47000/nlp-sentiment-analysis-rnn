@@ -1,0 +1,131 @@
+ python3 src/main.py selfsup
+
+======================================================================
+AUTO-SUPERVISÉ (128D)
+======================================================================
+Vocabulaire: 5000 mots (min_freq=3)
+
+Création datasets contexte→mot...
+  Génération exemples (context_size=2, max=50000)...
+  Subsampling: 242722 → 50000
+  Génération exemples (context_size=2, max=50000)...
+  Train: 50000 exemples
+  Val: 29740 exemples
+Paramètres: 2,663,560
+
+Entraînement auto-supervisé...
+----------------------------------------------------------------------
+Epoch   1/25 | Train: Loss=5.9567 Acc=0.0905 | Val: Loss=5.2810 Acc=0.1606
+  -> Meilleur: 0.1606
+Epoch   2/25 | Train: Loss=5.1043 Acc=0.1691 | Val: Loss=4.9236 Acc=0.2024
+  -> Meilleur: 0.2024
+Epoch   3/25 | Train: Loss=4.6723 Acc=0.2101 | Val: Loss=4.7317 Acc=0.2236
+  -> Meilleur: 0.2236
+Epoch   4/25 | Train: Loss=4.3466 Acc=0.2390 | Val: Loss=4.6529 Acc=0.2332
+  -> Meilleur: 0.2332
+Epoch   5/25 | Train: Loss=4.0772 Acc=0.2626 | Val: Loss=4.6448 Acc=0.2441
+  -> Meilleur: 0.2441
+Epoch   6/25 | Train: Loss=3.8302 Acc=0.2827 | Val: Loss=4.6496 Acc=0.2465
+  -> Meilleur: 0.2465
+Epoch   7/25 | Train: Loss=3.6136 Acc=0.3018 | Val: Loss=4.6908 Acc=0.2501
+  -> Meilleur: 0.2501
+Epoch   8/25 | Train: Loss=3.4116 Acc=0.3239 | Val: Loss=4.6982 Acc=0.2543
+  -> Meilleur: 0.2543
+Epoch   9/25 | Train: Loss=3.2277 Acc=0.3431 | Val: Loss=4.7470 Acc=0.2536
+Epoch  10/25 | Train: Loss=3.0563 Acc=0.3631 | Val: Loss=4.8072 Acc=0.2512
+Epoch  11/25 | Train: Loss=2.8884 Acc=0.3874 | Val: Loss=4.8670 Acc=0.2550
+  -> Meilleur: 0.2550
+Epoch  12/25 | Train: Loss=2.7530 Acc=0.4045 | Val: Loss=4.9312 Acc=0.2512
+Epoch  13/25 | Train: Loss=2.6242 Acc=0.4246 | Val: Loss=4.9744 Acc=0.2509
+Epoch  14/25 | Train: Loss=2.5065 Acc=0.4427 | Val: Loss=5.0281 Acc=0.2462
+Epoch  15/25 | Train: Loss=2.4127 Acc=0.4581 | Val: Loss=5.0951 Acc=0.2515
+Epoch  16/25 | Train: Loss=2.3179 Acc=0.4753 | Val: Loss=5.1597 Acc=0.2497
+Epoch  17/25 | Train: Loss=2.2411 Acc=0.4869 | Val: Loss=5.2090 Acc=0.2485
+Epoch  18/25 | Train: Loss=2.1639 Acc=0.4976 | Val: Loss=5.2461 Acc=0.2467
+
+Early stopping à l'époque 18
+
+✅ AUTO-SUPERVISÉ:
+  Val: 0.2550 (25.50%)
+  Baseline: 0.0002 (0.02%)
+Courbes: viz/selfsup_001_20251025_201138/training.png
+Embeddings: viz/selfsup_001_20251025_201138/embeddings_pca.png
+Embeddings: viz/selfsup_001_20251025_201138/embeddings_tsne.png
+
+======================================================================
+ANALYSE SIMILARITÉS (Cosinus)
+======================================================================
+
+Mots similaires à 'happy':
+   2. poo                  (0.5506)
+   3. able                 (0.4791)
+   4. grateful             (0.4704)
+   5. begins               (0.4701)
+   6. dizzy                (0.4451)
+   7. subconsciously       (0.4420)
+   8. afraid               (0.4409)
+   9. spoke                (0.4304)
+  10. thankful             (0.4216)
+  11. passionate           (0.4116)
+
+Mots similaires à 'sad':
+   2. bless                (0.4360)
+   3. thankful             (0.3947)
+   4. screw                (0.3918)
+   5. stood                (0.3809)
+   6. embarrassed          (0.3809)
+   7. festive              (0.3699)
+   8. poo                  (0.3696)
+   9. shopping             (0.3682)
+  10. hopeful              (0.3667)
+  11. nervous              (0.3657)
+
+Mots similaires à 'love':
+   2. know                 (0.4749)
+   3. draw                 (0.4654)
+   4. forget               (0.4477)
+   5. want                 (0.4153)
+   6. hate                 (0.3997)
+   7. need                 (0.3957)
+   8. picking              (0.3854)
+   9. jim                  (0.3822)
+  10. ladies               (0.3786)
+  11. freaked              (0.3766)
+
+Mots similaires à 'hate':
+   2. found                (0.5787)
+   3. burned               (0.5229)
+   4. initially            (0.5043)
+   5. drank                (0.4936)
+   6. dunno                (0.4778)
+   7. participate          (0.4766)
+   8. diverse              (0.4757)
+   9. remember             (0.4751)
+  10. gain                 (0.4653)
+  11. left                 (0.4531)
+
+Mots similaires à 'good':
+   2. petty                (0.5221)
+   3. slight               (0.4721)
+   4. restricted           (0.4426)
+   5. mixture              (0.4335)
+   6. teenage              (0.4259)
+   7. regularly            (0.4101)
+   8. collar               (0.4029)
+   9. uber                 (0.4000)
+  10. computer             (0.3941)
+  11. terrible             (0.3870)
+
+Mots similaires à 'bad':
+   2. sudden               (0.4790)
+   3. strange              (0.4408)
+   4. screw                (0.4340)
+   5. stunned              (0.4225)
+   6. elated               (0.4189)
+   7. stubborn             (0.4178)
+   8. conflicted           (0.4163)
+   9. strong               (0.4129)
+  10. slight               (0.4112)
+  11. highest              (0.4084)
+
+Dossier: viz/selfsup_001_20251025_201138/

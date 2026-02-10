@@ -1,0 +1,227 @@
+python3 src/main.py tfidf
+
+======================================================================
+TF-IDF OPTIMISÉ
+======================================================================
+Vocabulaire: 5000 mots (min_freq=3)
+
+======================================================================
+CONSTRUCTION VOCABULAIRE TF-IDF
+======================================================================
+Mots uniques totaux: 15212
+Après min_freq=3: 5258 mots
+
+Calcul TF-IDF...
+
+======================================================================
+ANALYSE TF-IDF DÉTAILLÉE
+======================================================================
+Nombre de mots total: 15212
+
+Statistiques scores:
+  Min:     0.007465
+  Max:     4.840172
+  Moyenne: 0.420505
+  Médiane: 0.358531
+  Std:     0.228191
+
+Percentiles (pour choisir min_tfidf):
+    5%: 0.205965  → élimine 5% mots + communs
+   10%: 0.230484  → élimine 10% mots + communs
+   20%: 0.268898  → élimine 20% mots + communs
+   25%: 0.284716  → élimine 25% mots + communs
+   30%: 0.298733  → élimine 30% mots + communs
+   50%: 0.358531  → élimine 50% mots + communs
+   75%: 0.484017  → élimine 75% mots + communs
+   90%: 0.691453  → élimine 90% mots + communs
+
+💡 RECOMMANDATIONS SEUILS:
+  Conservative (10%): min_tfidf = 0.2305
+  Modéré      (20%): min_tfidf = 0.2689
+  Agressif    (25%): min_tfidf = 0.2847
+
+📊 15 MOTS AVEC SCORES LES + BAS (à éliminer):
+  i                   : TF-IDF=0.007465  freq=25859
+  feel                : TF-IDF=0.031688  freq=11183
+  and                 : TF-IDF=0.054318  freq=9589
+  to                  : TF-IDF=0.060188  freq=8972
+  the                 : TF-IDF=0.064869  freq=8370
+  a                   : TF-IDF=0.073633  freq=6200
+  that                : TF-IDF=0.077195  freq=5112
+  of                  : TF-IDF=0.078186  freq=4990
+  my                  : TF-IDF=0.086439  freq=4283
+  in                  : TF-IDF=0.087261  freq=3433
+  feeling             : TF-IDF=0.089235  freq=5112
+  but                 : TF-IDF=0.092214  freq=2255
+  like                : TF-IDF=0.104710  freq=2908
+  me                  : TF-IDF=0.104786  freq=2309
+  it                  : TF-IDF=0.105512  freq=3127
+
+✅ 10 MOTS INFORMATIFS (haute TF-IDF, fréq > 50):
+  tonight             : TF-IDF=0.576818  freq=59
+  disheartened        : TF-IDF=0.565875  freq=54
+  gloomy              : TF-IDF=0.561488  freq=57
+  cranky              : TF-IDF=0.535267  freq=59
+  heartbroken         : TF-IDF=0.530343  freq=55
+  devastated          : TF-IDF=0.530197  freq=63
+  hopeless            : TF-IDF=0.512476  freq=65
+  dirty               : TF-IDF=0.512182  freq=55
+  homesick            : TF-IDF=0.503899  freq=61
+  ugly                : TF-IDF=0.503193  freq=57
+
+🎯 Seuil AUTO choisi: 0.2689 (percentile 20%)
+
+📉 RÉSULTAT FILTRAGE:
+  Avant TF-IDF:  5258 mots
+  Après TF-IDF:  4288 mots
+  Éliminés:      970 mots (18.4%)
+
+✅ Vocabulaire final: 4290 mots
+
+======================================================================
+COMPARAISON VOCABULAIRES
+======================================================================
+Baseline (freq):  4998 mots
+TF-IDF (optimisé): 4288 mots
+Communs:          4048 (81.0%)
+Exclus TF-IDF:    950
+Nouveaux TF-IDF:  240
+
+❌ MOTS EXCLUS par TF-IDF (top 15 + fréquents):
+  i                   : score=0.0075  freq=25859
+  feel                : score=0.0317  freq=11183
+  and                 : score=0.0543  freq=9589
+  to                  : score=0.0602  freq=8972
+  the                 : score=0.0649  freq=8370
+  a                   : score=0.0736  freq=6200
+  that                : score=0.0772  freq=5112
+  feeling             : score=0.0892  freq=5112
+  of                  : score=0.0782  freq=4990
+  my                  : score=0.0864  freq=4283
+  in                  : score=0.0873  freq=3433
+  it                  : score=0.1055  freq=3127
+  like                : score=0.1047  freq=2908
+  so                  : score=0.1326  freq=2527
+  for                 : score=0.1080  freq=2431
+
+💡 Ces mots sont TROP COMMUNS (haute fréq, faible info)
+
+✅ MOTS AJOUTÉS par TF-IDF (top 10):
+  uncharacteristically: score=1.1124  freq=   3
+  bla                 : score=1.0372  freq=   3
+  unappreciated       : score=1.0229  freq=   3
+  irrationally        : score=1.0004  freq=   3
+  mrs                 : score=0.9752  freq=   3
+  shimmer             : score=0.8800  freq=   3
+  haiku               : score=0.8738  freq=   3
+  bewildered          : score=0.8213  freq=   3
+  chuffed             : score=0.7946  freq=   3
+  bloody              : score=0.7892  freq=   3
+
+💡 Ces mots ont HAUTE SPÉCIFICITÉ (discriminants)
+
+======================================================================
+SCORES TF-IDF DES MOTS ÉMOTIONNELS
+======================================================================
+
+JOY:
+  ✅ happy               : 0.2679
+  ✅ joy                 : 0.2533
+  ✅ excited             : 0.3152
+  ✅ cheerful            : 0.3666
+  ✅ delighted           : 0.4858
+  ✅ pleased             : 0.3169
+
+SADNESS:
+  ✅ sad                 : 0.3529
+  ✅ depressed           : 0.3670
+  ✅ unhappy             : 0.4235
+  ✅ miserable           : 0.4195
+  ✅ sorrowful           : 0.6211
+
+ANGER:
+  ✅ angry               : 0.3232
+  ✅ mad                 : 0.3644
+  ✅ furious             : 0.5799
+  ✅ irritated           : 0.4779
+  ✅ annoyed             : 0.4252
+
+FEAR:
+  ✅ afraid              : 0.2845
+  ✅ scared              : 0.3680
+  ✅ frightened          : 0.4319
+  ✅ anxious             : 0.4113
+  ✅ worried             : 0.3662
+
+LOVE:
+  ❌ love                : 0.1877
+  ✅ adore               : 0.2644
+  ✅ cherish             : 0.3344
+  ✅ affection           : 0.7281
+
+SURPRISE:
+  ✅ surprised           : 0.3179
+  ✅ amazed              : 0.3454
+  ✅ shocked             : 0.3995
+  ❌ astonished          : 0.0000
+
+
+Entraînement avec vocab TF-IDF...
+    [ 90.1%] Batch  901/1000 | Loss: 1.8091 | Acc: 0.2159
+Epoch   1/20 | Train: Loss=1.8076 Acc=0.2228 | Val: Loss=1.7705 Acc=0.4315
+  -> Meilleur: 0.4315
+    [ 90.1%] Batch  901/1000 | Loss: 1.7003 | Acc: 0.3867
+Epoch   2/20 | Train: Loss=1.6808 Acc=0.3966 | Val: Loss=1.4373 Acc=0.5945
+  -> Meilleur: 0.5945
+    [ 90.1%] Batch  901/1000 | Loss: 1.2591 | Acc: 0.5956
+Epoch   3/20 | Train: Loss=1.2481 Acc=0.5959 | Val: Loss=1.0834 Acc=0.5135
+    [ 90.1%] Batch  901/1000 | Loss: 0.9088 | Acc: 0.6910
+Epoch   4/20 | Train: Loss=0.8994 Acc=0.6943 | Val: Loss=1.0374 Acc=0.7520
+  -> Meilleur: 0.7520
+    [ 90.1%] Batch  901/1000 | Loss: 0.7275 | Acc: 0.7536
+Epoch   5/20 | Train: Loss=0.7267 Acc=0.7566 | Val: Loss=0.6942 Acc=0.8150
+  -> Meilleur: 0.8150
+    [ 90.1%] Batch  901/1000 | Loss: 0.6124 | Acc: 0.8116
+Epoch   6/20 | Train: Loss=0.6114 Acc=0.8099 | Val: Loss=0.7635 Acc=0.8135
+    [ 90.1%] Batch  901/1000 | Loss: 0.5393 | Acc: 0.8357
+Epoch   7/20 | Train: Loss=0.5405 Acc=0.8341 | Val: Loss=0.7637 Acc=0.8290
+  -> Meilleur: 0.8290
+    [ 90.1%] Batch  901/1000 | Loss: 0.4839 | Acc: 0.8575
+Epoch   8/20 | Train: Loss=0.4869 Acc=0.8550 | Val: Loss=0.8964 Acc=0.8215
+    [ 90.1%] Batch  901/1000 | Loss: 0.4681 | Acc: 0.8614
+Epoch   9/20 | Train: Loss=0.4693 Acc=0.8601 | Val: Loss=0.8719 Acc=0.8320
+  -> Meilleur: 0.8320
+    [ 90.1%] Batch  901/1000 | Loss: 0.4370 | Acc: 0.8756
+Epoch  10/20 | Train: Loss=0.4312 Acc=0.8760 | Val: Loss=0.8033 Acc=0.8360
+  -> Meilleur: 0.8360
+    [ 90.1%] Batch  901/1000 | Loss: 0.4340 | Acc: 0.8799
+Epoch  11/20 | Train: Loss=0.4349 Acc=0.8789 | Val: Loss=0.8993 Acc=0.8235
+    [ 90.1%] Batch  901/1000 | Loss: 0.4017 | Acc: 0.8860
+Epoch  12/20 | Train: Loss=0.4028 Acc=0.8852 | Val: Loss=1.0509 Acc=0.8075
+    [ 90.1%] Batch  901/1000 | Loss: 0.4014 | Acc: 0.8867
+Epoch  13/20 | Train: Loss=0.3998 Acc=0.8870 | Val: Loss=0.8561 Acc=0.8270
+    [ 90.1%] Batch  901/1000 | Loss: 0.3689 | Acc: 0.8959
+Epoch  14/20 | Train: Loss=0.3760 Acc=0.8939 | Val: Loss=0.7058 Acc=0.8365
+  -> Meilleur: 0.8365
+    [ 90.1%] Batch  901/1000 | Loss: 0.3809 | Acc: 0.8975
+Epoch  15/20 | Train: Loss=0.3823 Acc=0.8966 | Val: Loss=0.7873 Acc=0.8220
+    [ 90.1%] Batch  901/1000 | Loss: 0.3526 | Acc: 0.9038
+Epoch  16/20 | Train: Loss=0.3558 Acc=0.9032 | Val: Loss=0.9398 Acc=0.8395
+  -> Meilleur: 0.8395
+    [ 90.1%] Batch  901/1000 | Loss: 0.3442 | Acc: 0.9027
+Epoch  17/20 | Train: Loss=0.3427 Acc=0.9031 | Val: Loss=0.7771 Acc=0.8210
+    [ 90.1%] Batch  901/1000 | Loss: 0.3366 | Acc: 0.9066
+Epoch  18/20 | Train: Loss=0.3374 Acc=0.9060 | Val: Loss=0.9401 Acc=0.8205
+    [ 90.1%] Batch  901/1000 | Loss: 0.3442 | Acc: 0.9047
+Epoch  19/20 | Train: Loss=0.3413 Acc=0.9056 | Val: Loss=0.8450 Acc=0.8355
+    [ 90.1%] Batch  901/1000 | Loss: 0.3262 | Acc: 0.9109
+Epoch  20/20 | Train: Loss=0.3319 Acc=0.9097 | Val: Loss=0.8711 Acc=0.8285
+
+✅ TF-IDF:
+  Val:  0.8395 (83.95%)
+  Test: 0.8210 (82.10%)
+Courbes: viz/tfidf_001_20251025_192659/training.png
+Matrice: viz/tfidf_001_20251025_192659/confusion.png
+Embeddings: viz/tfidf_001_20251025_192659/embeddings_pca.png
+
+Dossier: viz/tfidf_001_20251025_192659/

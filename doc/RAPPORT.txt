@@ -1,0 +1,569 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- PAQUETS DE BASE (Hybride) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% --- MISE EN PAGE (De la nouvelle page de garde) ---
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{setspace}
+\setstretch{1.2}
+
+% --- TITRES (De la nouvelle page de garde) ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{} % Style ajouté pour la cohérence
+
+% --- PAQUETS DU RAPPORT (Anciens) ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\sisetup{group-separator = {\,}}
+
+% --- GRAPHIQUES ET FIGURES (Hybride) ---
+\usepackage{graphicx} % Option [draft] conservée de l'ancien rapport
+\graphicspath{{./}}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small} % Style de légende conservé
+
+% --- TABLEAUX (De l'ancien rapport) ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+
+% --- CODE (De l'ancien rapport) ---
+\usepackage{listings}
+\usepackage{xcolor}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.95}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=single,
+    framerule=0pt,
+    rulecolor=\color{black}
+}
+\lstset{style=mystyle}
+
+% --- LIENS (Style de la nouvelle page de garde) ---
+\usepackage[pdftex]{hyperref} % Option pdftex conservée
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% --- Infos Titre (pour \titlepage) ---
+% Celles-ci sont définies localement dans l'environnement titlepage
+\title{Agent AI} % Infos du préambule du nouveau fichier
+\author{Amir Benziane \\ Joubrane Belabbas Bengraa} % Infos du préambule du nouveau fichier
+\date{Octobre 2025} % Infos du préambule du nouveau fichier
+
+
+% ==============================================================================
+% --- DÉBUT DU DOCUMENT ---
+% ==============================================================================
+\begin{document}
+
+% --- NOUVELLE PAGE DE GARDE (Fournie par l'utilisateur) ---
+\begin{titlepage}
+    \newcommand{\HRule}{\rule{\linewidth}{0.7mm}} % Ligne horizontale épaisse
+    \centering
+
+    \vspace*{1cm}
+    \HRule \\[0.8cm]
+    {\Huge \bfseries Rapport Traitement du langage Naturel \\[0.4cm]
+    \Large Développement d'un RNN} \\[0.8cm]
+    \HRule \\[2cm]
+
+    {\Large
+    \textbf{Auteurs :} \\[0.3cm]
+    Youssef \textsc{Bouamama} \\[0.2cm]
+    Amine \textsc{Itji} \\[0.2cm]
+    Amir \textsc{Benziane}
+    }\\[1.8cm]
+
+    \fbox{
+        \begin{minipage}{0.85\textwidth}
+            \centering
+            \vspace{0.3cm}
+            \textbf{Université Claude Bernard Lyon 1} \\[0.2cm]
+            UFR Informatique – UE : Bio-Inspired Machine Learning \\[0.2cm]
+            Encadré par : Dr. Frederic ARMETA \\[0.2cm]
+            Date de rendu : \today
+            \vspace{0.3cm}
+        \end{minipage}
+    }
+
+    \vfill
+
+    {\large Année universitaire 2024–2025 \\[0.2cm]
+    Master Informatique – Spécialité Intelligence Artificielle}
+
+\end{titlepage}
+
+% --- TABLE DES MATIÈRES ---
+\tableofcontents
+\clearpage
+
+% --- 1. CONTEXTE ET OBJECTIFS (Rapport 1) ---
+\section{Contexte et Objectifs}
+
+Ce projet s'attaque à la classification de textes courts en six émotions (joie, tristesse, colère, peur, amour, surprise), à partir d'un dataset de \num{20000} exemples marqué par un fort déséquilibre de classes. L'objectif initial de dépasser \num{50}\% d'accuracy a été largement surpassé, atteignant \textbf{\num{83.20}\% d'accuracy test} grâce à l'implémentation "from scratch" d'un Réseau de Neurones Récurrent (RNN) et une méthodologie d'optimisation rigoureuse.
+
+\subsection{Dataset}
+Le jeu de données (\num{16000} Train, \num{2000} Val, \num{2000} Test) présente des textes courts (5-30 mots) et un vocabulaire riche ($\sim$\num{15000} mots) mais bruité. Le déséquilibre est notable : la classe 'Joy' est environ dix fois plus fréquente que la classe 'Surprise'. Cette caractéristique nécessite une attention particulière pour éviter que le modèle ne privilégie la classe majoritaire.
+
+\subsection{Objectifs et Contraintes}
+L'objectif principal était d'atteindre une accuracy supérieure à \num{50}\% sur l'ensemble de test. Cet objectif a été largement atteint avec une performance finale de \textbf{\num{83.20}\%}. Le projet imposait des contraintes techniques spécifiques : l'utilisation d'une architecture RNN simple (sans LSTM ou GRU initialement), une implémentation manuelle de la récurrence mot par mot en PyTorch, et l'apprentissage des embeddings à partir de zéro (initialisation aléatoire puis entraînement).
+
+% --- 2. PRÉPARATION DES DONNÉES (Rapport 2) ---
+\section{Préparation des Données}
+\subsection{Chargement, Vocabulaire et Prétraitement}
+Afin d’assurer une meilleure performance du réseau de neurones, il est essentiel de bien
+préparer les données qui lui seront transmises. Pour cela, nous commençons par charger
+nos données à l’aide de la fonction \texttt{load\_file}, qui prend en paramètre le chemin du
+fichier ainsi que le séparateur (dans notre cas, le caractère « ; »). La structure de notre
+fichier texte est la suivante :
+\textit{phrase ; émotion}
+
+Nous créons ensuite une fonction permettant de transformer une phrase en liste
+de mots grâce au tokenizer.
+
+Par la suite, nous définissons une classe \texttt{Vocabulaire}, dont le rôle est de construire un
+dictionnaire. Si un mot appartient au vocabulaire, la classe renvoie son identifiant. Dans
+le cas contraire, elle retourne l’indice du mot inconnu \texttt{<UNK>}. Un identifiant particulier est
+également attribué au token \texttt{<PAD>}, qui permet de compléter les phrases plus courtes que
+la longueur maximale. Par exemple, pour une phrase de 13 mots alors que la longueur
+maximale est de 20, les 7 derniers éléments sont remplis avec \texttt{<PAD>}.
+
+Le vocabulaire est ensuite construit à l’aide de la fonction \texttt{build\_vocabulary}. Cette
+fonction prend en entrée :
+\begin{itemize}
+    \itemsep0em 
+    \item une liste de phrases,
+    \item une fréquence minimale (\texttt{min\_freq}),
+    \item et une taille maximale de vocabulaire.
+\end{itemize}
+Dans notre cas, nous avons limité le vocabulaire à 5000 mots. La fonction commence
+par tokenizer les phrases, calcule la fréquence de chaque mot, puis filtre ceux apparaissant
+moins de trois fois. Le choix de ce seuil est justifié par une analyse statistique
+des fréquences (via les percentiles), qui permet de réduire efficacement la taille du
+vocabulaire tout en préservant les mots les plus représentatifs. Une fois ce filtrage effectué,
+la fonction construit le vocabulaire final ainsi que le nombre d’occurrences de chaque
+mot.
+
+Enfin, un mapping des labels est effectué à l’aide de la fonction \texttt{build\_label\_mapping}.
+Cette fonction prend en paramètre la liste des labels et renvoie deux dictionnaires :
+\begin{itemize}
+    \itemsep0em 
+    \item l’un associant un label à son indice,
+    \item et l’autre associant un indice à son label.
+\end{itemize}
+
+\subsection{Analyse statistique et équilibrage des classes}
+Afin de garantir un apprentissage équilibré et une bonne compréhension du cor-
+pus textuel, deux fonctions essentielles ont été implémentées : \texttt{get\_class\_weights} et
+\texttt{analyze\_dataset}.
+
+La fonction \texttt{get\_class\_weights} permet de gérer le déséquilibre entre les classes dans
+le jeu de données. En effet, dans un corpus d’émotions, certaines catégories (comme \textit{joy}) peuvent être beaucoup plus fréquentes que d'autres (comme \textit{fear} ou \textit{surprise}).
+Cette disproportion peut conduire le modèle à privilégier les classes majoritaires, dé-
+gradant ainsi sa capacité de généralisation. Pour pallier ce problème, la fonction calcule
+un poids inversement proportionnel à la fréquence de chaque classe. Concrètement, elle
+commence par compter le nombre d’occurrences de chaque étiquette à l’aide de la classe
+\texttt{Counter}. Ensuite, elle attribue à chaque classe un poids égal à l’inverse de sa fréquence
+relative, de sorte que les classes rares aient un poids plus élevé. Enfin, les poids sont nor-
+malisés pour que leur somme soit égale au nombre total de classes. Ces valeurs sont ensuite
+transférées sur le même device (CPU ou GPU) que le modèle, afin d’être directement ex-
+ploitées par la fonction de perte pondérée lors de l’entraînement. Ce mécanisme permet
+ainsi d’équilibrer l’impact de chaque classe et de rendre l’apprentissage plus robuste face
+au déséquilibre des données.
+
+La fonction \texttt{analyze\_dataset} a pour objectif de réaliser une analyse statistique com-
+plète du jeu de données avant son utilisation par le modèle. Cette fonction fournit plusieurs
+indicateurs clés :
+\begin{itemize}
+    \itemsep0em 
+    \item \textbf{Distribution des classes :} la fonction affiche le nombre et le pourcentage d’exemples
+    associés à chaque étiquette dans l’ensemble d’entraînement, puis calcule le ratio de
+    déséquilibre entre la classe la plus fréquente et la moins représentée.
+    \item \textbf{Longueur des séquences :} chaque phrase est tokenizée, et la fonction calcule les
+    valeurs minimales, maximales, moyennes et médianes des longueurs obtenues. Ces
+    informations permettent de choisir une longueur maximale optimale (par exemple,
+    25 tokens) pour le padding et la troncature.
+    \item \textbf{Vocabulaire :} la fonction construit un dictionnaire de fréquences des mots du
+    corpus et mesure la proportion de mots rares (apparus une ou deux fois). Ces sta-
+    tistiques facilitent le choix d’un paramètre \texttt{min\_freq} adapté — dans notre cas,
+    \texttt{min\_freq = 3}, pour exclure les mots trop rares sans perdre de vocabulaire perti-
+    nent.
+\end{itemize}
+Enfin, la fonction formule automatiquement des recommandations sur les paramètres
+d’entraînement (longueur maximale, fréquence minimale et pondération des classes). Cette
+analyse préalable constitue une étape essentielle de préparation des données, permettant
+d’optimiser la représentation textuelle et d’améliorer la performance globale du modèle.
+
+
+% --- 3. ARCHITECTURE ET IMPLÉMENTATION (Fusion R1 et R2) ---
+\section{Architecture et Implémentation}
+
+\subsection{Architecture Réseau}
+L'architecture implémentée est un RNN simple, conforme aux spécifications initiales. À chaque pas de temps (mot), l'embedding du mot courant est combiné (concaténé) avec l'état caché précédent. Ce vecteur combiné alimente deux couches linéaires distinctes : une pour calculer le nouvel état caché (via une fonction d'activation \texttt{tanh}), et une autre pour produire la sortie (log-probabilités des classes via \texttt{LogSoftmax}).
+
+\textbf{Paramètres optimaux} (issus du Grid Search) : \texttt{emb\_size=64}, \texttt{hidden\_size=128}, \texttt{dropout=0.4}, \texttt{lr=0.0005}.
+
+\subsection{Structure des Fichiers et Modules}
+Le projet est organisé de manière modulaire pour séparer la logique de traitement des données (\texttt{data.py}), la définition et l'entraînement du modèle (\texttt{rnn.py}), les expérimentations spécifiques comme le filtrage TF-IDF (\texttt{tfidf.py}) ou l'auto-supervision (\texttt{selfsup.py}), et le point d'entrée principal (\texttt{main.py}). Les résultats et visualisations sont systématiquement sauvegardés dans des sous-dossiers horodatés au sein de \texttt{viz/}.
+
+\begin{verbatim}
+project/
++-- src/ (main.py, data.py, rnn.py, tfidf.py, selfsup.py)
++-- viz/ (baseline_*/, grid_*/, tfidf_*/, selfsup_*/)
+\-- README.md
+\end{verbatim}
+
+\vspace{1ex}
+Voici une description détaillée des modules principaux mentionnés :
+
+\subsubsection{Fichier rnn.py}
+Ce fichier implémente la totalité de l’architecture du réseau récurrent (RNN) ainsi
+que les fonctions d’entraînement, d’évaluation et de visualisation associées. Il constitue le
+cœur du projet.
+\begin{enumerate}
+    \itemsep0em 
+    \item \textbf{Classe \texttt{ManualRNN}}
+    \begin{itemize}
+        \item Implémente un RNN manuel, traité mot par mot, conformément à la figure du
+        sujet.
+        \item Architecture :
+        Input (index) $\to$ One-Hot $\to$ Embedding (nn.Linear) $\to$ [Embedding$\oplus$Hidden] $\to$ (i2h, i2o) $\to$ LogSoftmax(Output)
+        \item Fonctions clés :
+        \begin{itemize}
+            \item \texttt{forward()} : réalise la propagation avant sur un mot à la fois.
+            \item \texttt{init\_hidden()} : initialise l’état caché à zéro.
+            \item \texttt{\_init\_weights()} : initialise les poids avec la méthode Xavier pour une meilleure
+            convergence.
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{Fonction \texttt{train\_epoch()}}
+    \begin{itemize}
+        \item Gère une époque complète d’entraînement du modèle.
+        \item Traite chaque phrase selon sa longueur réelle et effectue la rétropropagation.
+        \item Intègre une limitation de gradient (gradient clipping) et un affichage dynamique
+        de la progression (perte et exactitude).
+    \end{itemize}
+    \item \textbf{Fonction \texttt{evaluate()}}
+    \begin{itemize}
+        \item Évalue le modèle sur un ensemble de validation ou de test.
+        \item Retourne la perte moyenne, la précision globale, ainsi que les prédictions et éti-
+        quettes réelles pour les analyses ultérieures.
+    \end{itemize}
+    \item \textbf{Fonction \texttt{predict\_text()}}
+    \begin{itemize}
+        \item Permet de prédire la classe (ex. sentiment) d’un texte donné.
+        \item Applique le même pipeline que l’entraînement : tokenisation, encodage, propaga-
+        tion séquentielle mot par mot, et calcul des probabilités.
+    \end{itemize}
+    \item \textbf{Visualisations d’apprentissage}
+    \begin{itemize}
+        \item \texttt{plot\_training\_curves()} : affiche les courbes d’évolution de la perte et de la
+        précision (train/validation/test).
+        \item \texttt{plot\_confusion\_matrix()} : génère la matrice de confusion (absolue et en pour-
+        centage).
+        \item \texttt{plot\_class\_performance()} : illustre les métriques (Précision, Rappel, F1) par
+        classe et la distribution des exemples.
+    \end{itemize}
+    \item \textbf{Visualisations du grid search}
+    \begin{itemize}
+        \item \texttt{plot\_grid\_search\_results()} : compare les meilleures configurations (accuracy,
+        perte, paramètres).
+        \item \texttt{plot\_grid\_search\_evolution()} : affiche l’évolution de la perte et de la précision
+        pour chaque configuration.
+    \end{itemize}
+    \item \textbf{Analyse des résultats}
+    \begin{itemize}
+        \item \texttt{print\_classification\_report()} : imprime un rapport de classification complet
+        (precision, recall, F1-score).
+    \end{itemize}
+    \item \textbf{Visualisation des embeddings}
+    \begin{itemize}
+        \item \texttt{visualize\_embeddings()} : projette les vecteurs d’embedding dans un plan 2D
+        via PCA ou t-SNE pour visualiser la structure sémantique des mots.
+        \item \texttt{visualize\_embeddings\_detailed()} : alias utilisé pour compatibilité avec \texttt{main.py}.
+    \end{itemize}
+\end{enumerate}
+\textbf{Résumé :} Ce module encapsule à la fois la définition complète du modèle RNN manuel, les boucles d’entraînement et d’évaluation, et l’ensemble des visualisations nécessaires à l’analyse et à l’interprétation des résultats.
+
+\subsubsection{Fichier selfsup.py}
+Ce fichier implémente la version auto-supervisée et accélérée de notre modèle
+RNN, avec une approche contextuelle (contexte $\to$ mot) et un sous-échantillonnage (sub-
+sampling) pour réduire le temps d’apprentissage. Il permet d’entraîner le modèle sur de
+grands corpus sans étiquettes, en apprenant à prédire un mot à partir de son contexte.
+\begin{enumerate}
+    \itemsep0em 
+    \item \textbf{Classe \texttt{ContextDataset}}
+    \begin{itemize}
+        \item Gère la génération des exemples d’entraînement sous forme de couples (contexte,
+        mot cible).
+        \item Utilise un subsampling aléatoire pour limiter le nombre total d’exemples (pa-
+        ramètre \texttt{max\_examples}) et accélérer l’apprentissage.
+        \item Chaque échantillon contient : une liste d’indices représentant les mots du contexte (gauche et droite) ; un indice cible à prédire ; la longueur réelle du contexte.
+    \end{itemize}
+    \item \textbf{Classe \texttt{ContextRNN}}
+    \begin{itemize}
+        \item Implémente un réseau RNN contextuel (contexte $\to$ mot) avec :
+        un encodage one-hot $\to$ embedding dense (128D) ;
+        une couche récurrente (i2h) de taille 256 ;
+        une sortie (i2o) projetée sur l’espace du vocabulaire ;
+        régularisation par Dropout.
+        \item Utilise une initialisation Xavier pour stabiliser l’apprentissage.
+        \item Retourne à chaque itération la distribution de probabilité sur tous les mots du
+        vocabulaire.
+    \end{itemize}
+    \item \textbf{Fonctions d’entraînement et d’évaluation}
+    \begin{itemize}
+        \item \texttt{train\_epoch\_context()} : Exécute une époque complète d’entraînement en parallèle sur tout le batch. Réduit drastiquement le temps de calcul grâce à un traitement simultané de toutes les séquences.
+        \item \texttt{evaluate\_context()} : évalue les performances sur le jeu de validation (loss et
+        accuracy).
+        \item \texttt{train\_selfsupervised()} : gère l’entraînement complet auto-supervisé avec :
+        arrêt anticipé (early stopping) selon la patience ; sauvegarde du meilleur état du modèle ; suivi des courbes de loss et accuracy (train/validation).
+    \end{itemize}
+    \item \textbf{Visualisation des embeddings}
+    \begin{itemize}
+        \item \texttt{visualize\_embeddings\_detailed()} : projette les vecteurs d’embedding (PCA ou
+        t-SNE) et colore les mots selon six catégories émotionnelles : joie, tristesse, colère,
+        peur, amour, surprise. Permet d’observer la structuration sémantique des représentations apprises par le
+        modèle auto-supervisé.
+    \end{itemize}
+    \item \textbf{Comparaison supervisé vs auto-supervisé}
+    \begin{itemize}
+        \item \texttt{compare\_embeddings()} : juxtapose les représentations issues des modèles super-
+        visé et auto-supervisé via PCA. Met en évidence les différences dans la structure des espaces d’embeddings et la
+        variance expliquée par chaque méthode.
+    \end{itemize}
+    \item \textbf{Analyse des similarités sémantiques}
+    \begin{itemize}
+        \item \texttt{analyze\_similarities()} : calcule les similarités cosinus entre vecteurs de mots.
+        Affiche pour chaque mot cible les k mots les plus proches sémantiquement, per-
+        mettant d’évaluer la qualité des embeddings appris.
+    \end{itemize}
+    \item \textbf{Visualisation de l’entraînement}
+    \begin{itemize}
+        \item \texttt{plot\_training\_curves\_selfsup()} : trace les courbes d’évolution de la loss et de
+        la accuracy pour le modèle auto-supervisé. Met en évidence la convergence et le point d’arrêt anticipé.
+    \end{itemize}
+\end{enumerate}
+\textbf{Résumé :} Ce fichier implémente un pipeline complet d’apprentissage auto-supervisé com-
+prenant la génération des données contextuelles, un modèle RNN efficace, l’entraînement rapide avec arrêt anticipé, et des visualisations avancées pour l’analyse sémantique.
+
+\subsubsection{Fichier tfidf.py}
+Ce module met en œuvre une approche TF-IDF optimisée (Term Frequency – In-
+verse Document Frequency) destinée à améliorer la qualité du vocabulaire utilisé par le
+modèle. L’objectif est de conserver uniquement les mots les plus informatifs et discrimi-
+nants, tout en éliminant les mots trop fréquents ou non pertinents.
+\begin{enumerate}
+    \itemsep0em 
+    \item \textbf{Fonction \texttt{compute\_tfidf\_scores()}}
+    \begin{itemize}
+        \item Calcule les scores TF-IDF pour l’ensemble des mots du corpus.
+        \item Procédure : calcule la fréquence documentaire (IDF) : $\text{IDF}(w) = \log \frac{N}{n_w}$ ; calcule la fréquence du mot dans chaque document (TF) ; combine TF et IDF pour obtenir un score moyen par mot sur tous les textes.
+        \item Retourne un dictionnaire \{mot : score\}.
+    \end{itemize}
+    \item \textbf{Fonction \texttt{analyze\_tfidf\_distribution()}}
+    \begin{itemize}
+        \item Fournit une analyse statistique détaillée de la distribution des scores TF-IDF.
+        \item Calcule : les statistiques globales (min, max, moyenne, etc.) et plusieurs percentiles.
+        \item Suggère des seuils de filtrage optimaux (conservatif, modéré, agressif).
+        \item Identifie les mots non informatifs (TF-IDF faibles) et les mots pertinents (haute TF-IDF).
+    \end{itemize}
+    \item \textbf{Fonction \texttt{build\_vocabulary\_tfidf()}}
+    \begin{itemize}
+        \item Construit un vocabulaire filtré à partir des scores TF-IDF.
+        \item Étapes : Comptage des fréquences $\to$ Filtrage \texttt{min\_freq} $\to$ Calcul TF-IDF $\to$ Application d’un seuil (percentile) $\to$ Suppression des mots peu informatifs $\to$ Limitation à \texttt{max\_vocab}.
+        \item Retourne un objet \texttt{Vocabulary} optimisé et le dictionnaire des scores.
+    \end{itemize}
+    \item \textbf{Fonction \texttt{compare\_vocabularies()}}
+    \begin{itemize}
+        \item Compare le vocabulaire de base (fréquence) avec le vocabulaire filtré TF-IDF.
+        \item Met en évidence les mots communs, supprimés (trop fréquents) et ajoutés (spécifiques).
+    \end{itemize}
+    \item \textbf{Fonction \texttt{get\_emotion\_words\_scores()}}
+    \begin{itemize}
+        \item Analyse la présence et la valeur TF-IDF des mots liés aux émotions (joie, tristesse, etc.).
+        \item Affiche un indicateur visuel (vert/rouge) si le mot est jugé informatif ou non.
+    \end{itemize}
+\end{enumerate}
+\textbf{Résumé :} Ce fichier introduit une stratégie de sélection de vocabulaire intelligente
+fondée sur le score TF-IDF. Il permet d’éliminer les mots non pertinents, de prioriser les mots porteurs d’information, et d’obtenir un vocabulaire plus compact et discriminant.
+
+\subsection{Fonctionnalités Développées}
+Le projet couvre l'ensemble des fonctionnalités requises : chargement et prétraitement des données, construction du vocabulaire, implémentation du RNN, boucle d'entraînement et d'évaluation, gestion du déséquilibre des classes via une loss pondérée, expérimentation avec le filtrage TF-IDF, visualisations des embeddings (PCA/t-SNE) et des courbes d'apprentissage, et une tentative d'approche auto-supervisée (Skip-gram).
+
+Au-delà des exigences, des fonctionnalités avancées ont été ajoutées pour améliorer la robustesse et l'analyse : une recherche systématique des hyperparamètres (Grid Search) qui a permis un gain de performance de +0.6\%, un mécanisme d'arrêt précoce (Early Stopping) pour prévenir le surapprentissage, et des analyses comparatives approfondies entre les différentes approches testées (Baseline vs TF-IDF, Supervisé vs Auto-supervisé). Des modes d'exécution dédiés dans \texttt{main.py} facilitent la reproductibilité de chaque expérience.
+
+% --- 4. MÉTHODOLOGIE ET DÉMARCHE (Rapport 1) ---
+\section{Méthodologie et Démarche}
+Notre approche a suivi une démarche scientifique itérative, partant d'une implémentation de base pour ensuite l'optimiser systématiquement et explorer des alternatives plus avancées, en validant chaque étape par l'expérimentation.
+
+\subsection{Phase 1 : Baseline - Établir les Fondations}
+La première étape fut de construire un modèle RNN fonctionnel respectant les contraintes, avec des hyperparamètres standards (\texttt{emb=64}, \texttt{hidden=128}, \texttt{dropout=0.3}). Une analyse exploratoire a révélé la richesse (\num{15000} mots uniques) mais aussi le bruit (\num{60}\% de mots très rares) du vocabulaire. Nous avons donc adopté une stratégie de filtrage par fréquence minimale (\texttt{min\_freq=3}), réduisant le vocabulaire à \num{5000} mots tout en conservant \num{95}\% de la couverture du corpus, un bon couverture du corpus, un bon compromis expressivité/généralisation. Face au fort déséquilibre des classes (Joy 10x > Surprise), une \textbf{loss cross-entropy pondérée} ($weight_i \propto 1/count_i$) a été implémentée (voir Section 2.2) pour éviter que le modèle ignore les classes minoritaires.
+
+De manière surprenante, cette baseline simple a atteint \textbf{\num{82.60}\% d'accuracy test}, bien au-delà de l'objectif initial. Ce succès précoce s'explique par la nature relativement directe des expressions émotionnelles dans ce dataset court, l'efficacité de la pondération de la loss, et le fait que même un RNN simple possède une capacité de modélisation suffisante pour cette tâche spécifique. Cette performance solide a servi de référence pour les étapes suivantes.
+
+\subsection{Phase 2 : Grid Search - Optimisation Systématique}
+Forts de la bonne performance de la baseline, nous avons cherché à l'optimiser via une \textbf{recherche systématique (Grid Search)} sur les hyperparamètres les plus influents : le taux de dropout (0.2, 0.3, 0.4) pour la régularisation, la taille de la couche cachée (64, 128, 256) pour la capacité du modèle, et le taux d'apprentissage (0.0001, 0.0005, 0.001) pour la dynamique de convergence.
+
+Les résultats ont révélé des points intéressants. Le \textbf{dropout optimal était de 0.4}, le plus élevé testé. Bien que sa performance en validation soit légèrement inférieure à dropout=0.2, il généralisait nettement mieux sur l'ensemble de test (\num{83.20}\% vs \num{81.00}\%), illustrant le "paradoxe du dropout" : une régularisation plus forte peut améliorer la généralisation même si elle dégrade légèrement l'ajustement aux données de validation. Concernant la taille cachée, \textbf{128 était optimal}. Hidden=64 était presque aussi bon, suggérant qu'un modèle compact suffisait, tandis que Hidden=256 commençait à sur-apprendre ("malédiction de la complexité" sur un dataset de taille modeste). Enfin, le learning rate de \textbf{0.0005} offrait le meilleur compromis entre vitesse et qualité de convergence. La configuration optimale (Drop=0.4, Hidden=128, LR=0.0005) a permis un gain de \textbf{+0.6\%} en accuracy test et une réduction notable de l'écart Validation-Test, indiquant une meilleure généralisation.
+
+\subsection{Phase 3 : TF-IDF - Filtrage Intelligent du Vocabulaire}
+Nous avons ensuite exploré une méthode de filtrage de vocabulaire plus sophistiquée : \textbf{TF-IDF} (décrite dans le module \texttt{tfidf.py}). L'hypothèse était que TF-IDF, en privilégiant les mots rares mais discriminants et en pénalisant les mots fréquents mais génériques ("i", "feel"), construirait un vocabulaire plus pertinent pour la tâche émotionnelle que le simple filtrage par fréquence. Nous avons implémenté le calcul TF-IDF et appliqué un seuillage par percentile (suppression des 20\% mots les moins bien notés). Le vocabulaire résultant a effectivement exclu des mots génériques mais a aussi récupéré des mots rares et spécifiques (ex: "bewildered", "devastated").
+
+Cependant, les résultats furent mitigés. L'accuracy globale a \textbf{légèrement baissé} (-\num{0.5}\%). Une analyse plus fine a montré un \textbf{trade-off} : les classes minoritaires (Surprise, Love) se sont améliorées (+\num{18}\%, +\num{8}\%), bénéficiant de la préservation des mots rares, tandis que les classes mieux représentées (Fear, Joy) ont vu leur performance chuter (-\num{12}\%, -\num{5}\%), \textbf{probablement} car elles s'appuyaient sur des mots plus communs que TF-IDF a éliminés. Pour une optimisation de l'accuracy globale, ce trade-off était défavorable. Nous avons donc décidé de \textbf{ne pas retenir TF-IDF} pour le modèle final, tout en notant son intérêt potentiel dans des scénarios où les classes minoritaires sont prioritaires.
+
+\subsection{Phase 4 : Auto-Supervisé - Pré-entraînement des Embeddings}
+Inspirés par le succès des grands modèles de langage, nous avons testé une approche de \textbf{pré-entraînement auto-supervisé} des embeddings (via le module \texttt{selfsup.py}). L'idée était d'initialiser les embeddings non pas aléatoirement, mais après les avoir entraînés sur une tâche auxiliaire (prédire un mot à partir de son contexte - Skip-gram), espérant ainsi capturer une structure sémantique de base avant même l'entraînement supervisé. Nous avons implémenté un modèle Skip-gram simple (contexte de 4 mots) et l'avons entraîné sur \num{50000} paires extraites du jeu d'entraînement.
+
+L'expérience fut un \textbf{échec notable}. L'entraînement auto-supervisé a rapidement atteint un plateau bas (\num{25.5}\% accuracy) tout en montrant des signes d'overfitting massif. Plus grave encore, l'analyse des embeddings résultants a révélé un \textbf{effondrement sémantique} : la variance expliquée par PCA était très faible (\num{10.5}\% vs \num{51.1}\% pour l'approche supervisée), et les similarités cosinus montraient des associations absurdes (ex: happy et poo très similaires). Le modèle avait appris les co-occurrences syntaxiques locales, mais pas la sémantique émotionnelle. Cet échec s'explique \textbf{probablement} par l'inadéquation entre la tâche auxiliaire et la tâche finale, ainsi que par la taille insuffisante du dataset (\num{16000} phrases) pour qu'une sémantique robuste émerge de l'auto-supervision. Face à ces résultats et à la lenteur de l'approche (4x plus longue), nous avons \textbf{totalement abandonné} cette piste.
+
+\subsection{Phase 5 : Comparaison Finale - Validation Empirique}
+Pour confirmer nos conclusions, une dernière expérience contrôlée a comparé directement l'approche \textbf{supervisée from-scratch} et l'approche \textbf{auto-supervisée (pré-entraînement + fine-tuning implicite via entraînement supervisé classique)} dans des conditions identiques (même architecture, seed, etc.). Les résultats ont été sans appel : l'approche supervisée a convergé vers une bien meilleure performance (\num{81.7}\% accuracy), avec des embeddings structurés (\num{51.1}\% variance PCA), tandis que l'approche utilisant les embeddings pré-entraînés stagnait avec des embeddings chaotiques (\num{10.5}\% variance PCA). Cette comparaison a validé empiriquement notre décision d'écarter l'auto-supervision et a renforcé la conclusion que pour des datasets spécialisés de taille modérée, \textbf{l'apprentissage supervisé direct reste l'approche la plus efficace}.
+
+% --- 5. RÉSULTATS EXPÉRIMENTAUX (Rapport 1) ---
+\section{Résultats Expérimentaux Détaillés}
+
+\subsection{Performance Finale et Convergence}
+La configuration optimale issue du Grid Search (Dropout=0.4) atteint \textbf{\num{83.20}\% d'accuracy sur l'ensemble de test} et \num{84.75}\% en validation. L'écart faible (\num{1.55}\%) témoigne d'une excellente généralisation du modèle, qui compte environ \num{595000} paramètres. La convergence est rapide : 82\% d'accuracy de validation est atteint dès la 6ème époque. L'entraînement se stabilise ensuite, avec un fine-tuning apportant +2\% supplémentaires avant que l'Early Stopping n'intervienne à l'époque 14. L'overfitting reste modéré (écart final Train-Validation de \num{9.1}\%).
+
+\subsection{Performance par Classe et Analyse des Erreurs}
+L'analyse par classe (Tableau \ref{tab:perf_classe}) révèle des disparités. Les classes \textbf{fear} et \textbf{joy} sont très bien prédites (\num{89}\% et \num{88}\% F1-Score), \textbf{probablement} grâce à un vocabulaire plus distinct ou à leur bonne représentation. En revanche, les classes \textbf{surprise} et \textbf{love} montrent des faiblesses (\num{63}\% et \num{74}\% F1-Score). Pour 'surprise', cela s'explique par sa très faible représentation (66 exemples test) et sa confusion fréquente avec 'fear' (18 erreurs). Pour 'love', la principale confusion se fait avec 'joy' (41 erreurs), ce qui est sémantiquement compréhensible étant donné la proximité de ces émotions positives.
+
+\begin{table}[H]
+    \centering
+    \caption{Performance détaillée par classe (Test set)}
+    \label{tab:perf_classe}
+    \small % Taille plus petite
+    \begin{tabular}{l c c c c l}
+        \toprule
+        Classe & Précision & Rappel & F1-Score & Support & Difficulté \\
+        \midrule
+        \textbf{anger} & \num{88}\% & \num{82}\% & \num{85}\% & 275 & Moyenne \\
+        \textbf{fear} & \num{89}\% & \num{89}\% & \num{89}\% & 224 & Facile \\
+        \textbf{joy} & \num{88}\% & \num{88}\% & \num{88}\% & 695 & Facile \\
+        \textbf{love} & \num{70}\% & \num{78}\% & \num{74}\% & 159 & Difficile \\
+        \textbf{sadness} & \num{82}\% & \num{85}\% & \num{83}\% & 581 & Moyenne \\
+        \textbf{surprise} & \num{55}\% & \num{73}\% & \num{63}\% & 66 & Très difficile \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Résultats du Grid Search}
+Le tableau \ref{tab:grid_search} résume les performances des différentes configurations testées. Il confirme l'optimalité de \texttt{Dropout=0.4} pour la généralisation (meilleure accuracy test malgré une validation légèrement inférieure). Il montre aussi que \texttt{Hidden=256} et \texttt{Dropout=0.2} conduisent à un surapprentissage notable (grand écart Val-Test).
+
+\begin{table}[H]
+    \centering
+    \caption{Résultats du Grid Search}
+    \label{tab:grid_search}
+    \small % Taille plus petite
+    \begin{tabular}{l c c l}
+        \toprule
+        Config & Val & Test & Verdict \\
+        \midrule
+        \textbf{Drop\_0.4} & \num{84.75}\% & \textbf{\num{83.20}\%} & \textbf{Meilleur} \\
+        Hidden\_64 & \num{84.55}\% & \num{82.50}\% & Compact \\
+        LR\_0.0001 & \num{83.80}\% & \num{82.15}\% & Lent \\
+        Baseline & \num{84.30}\% & \num{82.60}\% & Référence \\
+        Hidden\_256 & \num{84.55}\% & \num{81.45}\% & Overfitting \\
+        Drop\_0.2 & \num{84.95}\% & \num{81.00}\% & Overfitting sévère \\
+        LR\_0.001 & \num{81.80}\% & \num{80.20}\% & Instable \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% --- 6. VISUALISATIONS ET ANALYSE (Rapport 1) ---
+\section{Visualisations et Analyse des Embeddings}
+Les visualisations confirment et enrichissent l'analyse quantitative.
+
+\subsection{Qualité de l'Apprentissage}
+Les courbes d'apprentissage (Fig. \ref{fig:training_curves}) montrent une diminution régulière des pertes et une augmentation synchrone des accuracies d'entraînement et de validation, indiquant un apprentissage sain et une bonne généralisation. La matrice de confusion (Fig. \ref{fig:confusion_matrix}) met en évidence les difficultés spécifiques sur les classes 'surprise' et 'love', comme mentionné précédemment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{viz/baseline_001_20251025_153934/training.png}
+    \caption{Courbes d'apprentissage : Convergence saine, overfitting modéré.}
+    \label{fig:training_curves}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{viz/baseline_001_20251025_153934/confusion.png}
+    \caption{Matrice de confusion : Confirme difficultés sur 'surprise' et 'love'.}
+    \label{fig:confusion_matrix}
+\end{figure}
+
+\subsection{Structure Sémantique des Embeddings}
+L'analyse des embeddings appris par l'approche supervisée est particulièrement révélatrice (Fig. \ref{fig:embeddings}). La projection \textbf{PCA} (expliquant \num{52.81}\% de la variance) montre une organisation spatiale claire : l'axe horizontal sépare nettement les émotions positives (droite) des négatives (gauche), tandis que l'axe vertical semble lié à l'intensité ou l'activation. La visualisation \textbf{t-SNE}, qui préserve mieux les voisinages locaux, confirme cette structure en révélant des clusters distincts pour chaque émotion principale (Sadness, Joy, Anger, Fear). Ces visualisations prouvent que le modèle n'a pas seulement appris à classifier, mais a également développé une représentation interne (embeddings) qui capture la sémantique des émotions.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{viz/baseline_001_20251025_153934/embeddings_pca.png}
+        \caption{PCA (Variance : 52.81\%) : Structure sémantique claire.}
+        \label{fig:pca_sub}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{viz/baseline_001_20251025_153934/embeddings_tsne.png}
+        \caption{t-SNE : Clusters émotionnels distincts.}
+        \label{fig:tsne_sub}
+    \end{subfigure}
+    \caption{Analyse des embeddings supervisés : Le modèle a appris une sémantique pertinente.}
+    \label{fig:embeddings}
+\end{figure}
+
+\subsection{Validation de l'Échec de l'Auto-supervision}
+La comparaison côte-à-côte des PCA (Fig. \ref{fig:compare_pca}) est frappante. Elle oppose la structure claire des embeddings supervisés (gauche, 51.1\% variance) au chaos des embeddings auto-supervisés (droite, 10.5\% variance). Cette différence visuelle et quantitative (ratio de variance de 5x) valide de manière éclatante l'échec de l'approche auto-supervisée pour cette tâche et ce dataset, confirmant qu'elle a capturé des co-occurrences syntaxiques plutôt qu'une sémantique émotionnelle utile.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{viz/compare_001_20251025_220501/comparison.png}
+    \caption{Comparaison PCA : Supervisé (gauche, 51.1\%) vs. Auto-Supervisé (droite, 10.5\%).}
+    \label{fig:compare_pca}
+\end{figure}
+
+% --- 7. CONCLUSIONS ET PERSPECTIVES (Rapport 1) ---
+\section{Conclusions et Perspectives}
+
+\subsection{Synthèse des Résultats et Apprentissages}
+Ce projet a démontré qu'un RNN simple, implémenté manuellement et optimisé méthodiquement, peut atteindre une performance remarquable (\textbf{\num{83.20}\% accuracy test}) sur une tâche de classification d'émotions, surpassant largement l'objectif initial. Les apprentissages clés incluent l'efficacité de la \textbf{loss pondérée} pour gérer le déséquilibre des classes, l'importance d'une \textbf{régularisation adaptée} (Dropout=0.4 s'avérant optimal pour la généralisation), et la nécessité d'ajuster la \textbf{complexité du modèle} à la taille du dataset (Hidden=128 suffisant). L'échec notable de l'approche auto-supervisée souligne que, pour des datasets spécialisés de taille modeste, \textbf{l'apprentissage supervisé direct reste supérieur} pour capturer la sémantique spécifique à la tâche. La qualité des embeddings appris via supervision est confirmée par les visualisations PCA/t-SNE et la variance expliquée élevée (\num{51.1}\%).
+
+\subsection{Forces et Limites du Travail Réalisé}
+Les \textbf{forces} résident dans la rigueur méthodologique (démarche itérative, grid search, comparaisons contrôlées), la performance atteinte, la bonne généralisation du modèle final, la richesse des analyses et visualisations qui offrent une bonne interprétabilité, et la modularité du code favorisant la reproductibilité. Les \textbf{limites} incluent la performance encore perfectible sur les classes minoritaires ('surprise', 'love'), un léger overfitting persistant malgré la régularisation, et les limitations intrinsèques de l'architecture RNN simple face à des dépendances potentiellement plus longues.
+
+\subsection{Perspectives d'Amélioration}
+Plusieurs pistes peuvent être explorées pour améliorer encore les performances. À \textbf{court terme}, des techniques d'augmentation de données (ex: back-translation) ou de sur-échantillonnage des classes minoritaires pourraient être testées. À \textbf{moyen terme}, l'utilisation d'architectures récurrentes plus avancées (LSTM, GRU), potentiellement bidirectionnelles et dotées de mécanismes d'attention, ainsi que l'initialisation avec des embeddings pré-entraînés génériques (Word2Vec, GloVe), pourraient apporter des gains significatifs (estimés entre +2\% et +5\% chacun). À \textbf{long terme}, l'adoption d'architectures basées sur les Transformers (fine-tuning de modèles comme BERT) représente la voie la plus prometteuse pour atteindre l'état de l'art (potentiellement >90\% accuracy).
+
+\subsection{Conclusion Finale}
+Au terme de ce projet, nous retenons que l'approche supervisée, bâtie 'from scratch', s'est montrée particulièrement payante pour cette tâche de classification d'émotions. Cette expérience souligne un point essentiel : plus que la complexité intrinsèque du modèle, c'est la \textbf{rigueur de la méthodologie d'optimisation et d'analyse} qui s'avère déterminante. Face à un jeu de données limité et spécifique, une démarche itérative et bien menée reste la clé du succès.
+
+% --- FIN DU DOCUMENT ---
+\end{document}

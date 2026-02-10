@@ -1,0 +1,108 @@
+python3 src/main.py compare
+
+======================================================================
+COMPARAISON SUPERVISÉ vs AUTO-SUPERVISÉ
+======================================================================
+Vocabulaire: 5000 mots (min_freq=3)
+
+1. SUPERVISÉ
+----------------------------------------------------------------------
+    [ 90.1%] Batch  901/1000 | Loss: 1.8093 | Acc: 0.2195
+Epoch   1/20 | Train: Loss=1.8067 Acc=0.2238 | Val: Loss=1.7656 Acc=0.3450
+  -> Meilleur: 0.3450
+    [ 90.1%] Batch  901/1000 | Loss: 1.6956 | Acc: 0.3685
+Epoch   2/20 | Train: Loss=1.6740 Acc=0.3799 | Val: Loss=1.5852 Acc=0.5810
+  -> Meilleur: 0.5810
+    [ 90.1%] Batch  901/1000 | Loss: 1.2489 | Acc: 0.5590
+Epoch   3/20 | Train: Loss=1.2294 Acc=0.5644 | Val: Loss=1.0688 Acc=0.6960
+  -> Meilleur: 0.6960
+    [ 90.1%] Batch  901/1000 | Loss: 0.8254 | Acc: 0.7202
+Epoch   4/20 | Train: Loss=0.8180 Acc=0.7224 | Val: Loss=0.7059 Acc=0.7740
+  -> Meilleur: 0.7740
+    [ 90.1%] Batch  901/1000 | Loss: 0.6076 | Acc: 0.8051
+Epoch   5/20 | Train: Loss=0.6155 Acc=0.8007 | Val: Loss=0.7071 Acc=0.7885
+  -> Meilleur: 0.7885
+    [ 90.1%] Batch  901/1000 | Loss: 0.5193 | Acc: 0.8308
+Epoch   6/20 | Train: Loss=0.5225 Acc=0.8306 | Val: Loss=0.7406 Acc=0.7465
+    [ 90.1%] Batch  901/1000 | Loss: 0.4463 | Acc: 0.8584
+Epoch   7/20 | Train: Loss=0.4505 Acc=0.8561 | Val: Loss=0.8120 Acc=0.7500
+    [ 90.1%] Batch  901/1000 | Loss: 0.4174 | Acc: 0.8647
+Epoch   8/20 | Train: Loss=0.4177 Acc=0.8641 | Val: Loss=0.8447 Acc=0.8285
+  -> Meilleur: 0.8285
+    [ 90.1%] Batch  901/1000 | Loss: 0.3767 | Acc: 0.8774
+Epoch   9/20 | Train: Loss=0.3766 Acc=0.8773 | Val: Loss=0.8520 Acc=0.8115
+    [ 90.1%] Batch  901/1000 | Loss: 0.3593 | Acc: 0.8855
+Epoch  10/20 | Train: Loss=0.3606 Acc=0.8856 | Val: Loss=0.8497 Acc=0.8290
+  -> Meilleur: 0.8290
+    [ 90.1%] Batch  901/1000 | Loss: 0.3238 | Acc: 0.8973
+Epoch  11/20 | Train: Loss=0.3260 Acc=0.8974 | Val: Loss=0.8547 Acc=0.8115
+    [ 90.1%] Batch  901/1000 | Loss: 0.2851 | Acc: 0.9061
+Epoch  12/20 | Train: Loss=0.2922 Acc=0.9041 | Val: Loss=0.8722 Acc=0.8210
+    [ 90.1%] Batch  901/1000 | Loss: 0.2834 | Acc: 0.9050
+Epoch  13/20 | Train: Loss=0.2868 Acc=0.9048 | Val: Loss=0.7972 Acc=0.8230
+    [ 90.1%] Batch  901/1000 | Loss: 0.2810 | Acc: 0.9120
+Epoch  14/20 | Train: Loss=0.2822 Acc=0.9112 | Val: Loss=1.1559 Acc=0.8145
+    [ 90.1%] Batch  901/1000 | Loss: 0.2594 | Acc: 0.9205
+Epoch  15/20 | Train: Loss=0.2642 Acc=0.9196 | Val: Loss=0.9133 Acc=0.8025
+    [ 90.1%] Batch  901/1000 | Loss: 0.2593 | Acc: 0.9177
+Epoch  16/20 | Train: Loss=0.2615 Acc=0.9174 | Val: Loss=0.9883 Acc=0.8305
+  -> Meilleur: 0.8305
+    [ 90.1%] Batch  901/1000 | Loss: 0.2523 | Acc: 0.9208
+Epoch  17/20 | Train: Loss=0.2564 Acc=0.9197 | Val: Loss=0.8698 Acc=0.8270
+    [ 90.1%] Batch  901/1000 | Loss: 0.2216 | Acc: 0.9272
+Epoch  18/20 | Train: Loss=0.2242 Acc=0.9274 | Val: Loss=1.0420 Acc=0.8335
+  -> Meilleur: 0.8335
+    [ 90.1%] Batch  901/1000 | Loss: 0.2229 | Acc: 0.9282
+Epoch  19/20 | Train: Loss=0.2230 Acc=0.9278 | Val: Loss=0.8875 Acc=0.8380
+  -> Meilleur: 0.8380
+    [ 90.1%] Batch  901/1000 | Loss: 0.2215 | Acc: 0.9313
+Epoch  20/20 | Train: Loss=0.2226 Acc=0.9306 | Val: Loss=0.8263 Acc=0.8350
+
+Supervisé - Test: 0.8170 (81.70%)
+
+2. AUTO-SUPERVISÉ
+----------------------------------------------------------------------
+  Génération exemples (context_size=2, max=50000)...
+  Subsampling: 242722 → 50000
+  Génération exemples (context_size=2, max=50000)...
+
+Entraînement auto-supervisé...
+----------------------------------------------------------------------
+Epoch   1/25 | Train: Loss=5.9320 Acc=0.0948 | Val: Loss=5.2575 Acc=0.1569
+  -> Meilleur: 0.1569
+Epoch   2/25 | Train: Loss=5.0817 Acc=0.1723 | Val: Loss=4.9134 Acc=0.1998
+  -> Meilleur: 0.1998
+Epoch   3/25 | Train: Loss=4.6531 Acc=0.2113 | Val: Loss=4.7621 Acc=0.2214
+  -> Meilleur: 0.2214
+Epoch   4/25 | Train: Loss=4.3324 Acc=0.2391 | Val: Loss=4.6640 Acc=0.2369
+  -> Meilleur: 0.2369
+Epoch   5/25 | Train: Loss=4.0564 Acc=0.2658 | Val: Loss=4.6655 Acc=0.2409
+  -> Meilleur: 0.2409
+Epoch   6/25 | Train: Loss=3.8248 Acc=0.2849 | Val: Loss=4.6702 Acc=0.2470
+  -> Meilleur: 0.2470
+Epoch   7/25 | Train: Loss=3.6011 Acc=0.3065 | Val: Loss=4.6864 Acc=0.2509
+  -> Meilleur: 0.2509
+Epoch   8/25 | Train: Loss=3.4130 Acc=0.3239 | Val: Loss=4.7123 Acc=0.2506
+Epoch   9/25 | Train: Loss=3.2187 Acc=0.3464 | Val: Loss=4.7823 Acc=0.2487
+Epoch  10/25 | Train: Loss=3.0435 Acc=0.3705 | Val: Loss=4.8585 Acc=0.2515
+  -> Meilleur: 0.2515
+Epoch  11/25 | Train: Loss=2.8994 Acc=0.3882 | Val: Loss=4.9247 Acc=0.2488
+Epoch  12/25 | Train: Loss=2.7562 Acc=0.4079 | Val: Loss=4.9727 Acc=0.2562
+  -> Meilleur: 0.2562
+Epoch  13/25 | Train: Loss=2.6355 Acc=0.4267 | Val: Loss=4.9967 Acc=0.2521
+Epoch  14/25 | Train: Loss=2.5227 Acc=0.4442 | Val: Loss=5.0577 Acc=0.2509
+Epoch  15/25 | Train: Loss=2.4176 Acc=0.4615 | Val: Loss=5.1388 Acc=0.2517
+Epoch  16/25 | Train: Loss=2.3235 Acc=0.4728 | Val: Loss=5.1752 Acc=0.2495
+Epoch  17/25 | Train: Loss=2.2488 Acc=0.4865 | Val: Loss=5.2319 Acc=0.2502
+Epoch  18/25 | Train: Loss=2.1693 Acc=0.5018 | Val: Loss=5.2849 Acc=0.2488
+Epoch  19/25 | Train: Loss=2.1120 Acc=0.5093 | Val: Loss=5.3312 Acc=0.2465
+
+Early stopping à l'époque 19
+
+Auto-Supervisé - Val: 0.2562
+
+3. COMPARAISON
+----------------------------------------------------------------------
+Comparaison: viz/compare_001_20251025_220501/comparison.png
+
+Dossier: viz/compare_001_20251025_220501/
