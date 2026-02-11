@@ -1,11 +1,47 @@
 
-# Projet RNN - Classification de Sentiments (Youssef Bouamama, Amine Itji, Amir Benziane)
+# Projet RNN - Classification de Sentiments
 
-Ce README explique comment installer les dépendances et lancer les différentes expérimentations du projet.
+**Auteurs :** Youssef Bouamama, Amine Itji, Amir Benziane
 
-## 1. Structure attendue
+Ce projet implémente un **Réseau de Neurones Récurrent (RNN)** "from scratch" avec PyTorch pour classifier des phrases selon **6 émotions distinctes**.
 
-Assurez-vous que votre projet respecte la structure suivante :
+Il a été réalisé dans le cadre de l'UE *"Bio-Inspired Machine Learning"* et atteint une précision de **83.20%** sur le jeu de test, surpassant largement l'objectif initial.
+
+## Objectifs et Tâches
+
+Contrairement à une analyse de sentiment binaire, ce modèle distingue des nuances émotionnelles fines :
+* 😃 **Joy** (Joie) - *Classe majoritaire*
+* 😢 **Sadness** (Tristesse)
+* 😠 **Anger** (Colère)
+* 😨 **Fear** (Peur)
+* ❤️ **Love** (Amour)
+* 😲 **Surprise** (Surprise) - *Classe minoritaire*
+
+Le défi technique principal réside dans la gestion du **fort déséquilibre des classes** (la classe 'Joy' est 10x plus fréquente que 'Surprise') et l'implémentation manuelle de la récurrence.
+
+## Architecture et Approches
+
+Le projet explore trois axes d'expérimentation :
+
+1.  **RNN Custom "From Scratch" (Baseline Optimisée)** 
+    * Implémentation manuelle de la cellule récurrente sous PyTorch (sans `nn.RNN`).
+    * Apprentissage conjoint des **embeddings** et de la classification.
+    * Utilisation d'une **Loss Pondérée** pour gérer le déséquilibre des classes.
+
+2.  **Filtrage TF-IDF** 
+    * Sélection intelligente du vocabulaire basée sur le score TF-IDF pour ne garder que les mots les plus discriminants par rapport aux émotions.
+
+3.  **Apprentissage Auto-supervisé (Self-Supervised)** 
+    * Tentative de pré-entraînement des embeddings sur une tâche contextuelle (contexte → mot cible) pour capturer la sémantique avant la classification.
+
+## Performance
+
+| Modèle | Accuracy Test | Observations |
+| :--- | :---: | :--- |
+| **Objectif initial** | > 50% | Seuil de validation du projet |
+| **RNN Final** | **83.20%** | Excellente généralisation |
+
+## 1. Structure du projet
 
 ```
 
